@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Русский Язык: Битва Умов (4–6 классы)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Nunito', sans-serif;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        body {
+            background: radial-gradient(circle at 15% 20%, #1e1b4b 0%, #0f172a 45%, #090d16 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #f8fafc;
+            position: relative;
+        }
+
+        /* Декоративные неоновые сферы на фоне */
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.45;
+        }
+        body::before {
+            background: #2563eb;
+            top: -80px;
+            left: -80px;
+        }
+        body::after {
+            background: #e11d48;
+            bottom: -80px;
+            right: -80px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+
+        @keyframes flameFlicker {
+            0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.95; }
+            50% { transform: scaleY(1.35) scaleX(0.85); opacity: 1; }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes swordSlashRight {
+            0% { transform: translateX(0) rotate(0deg) scale(1); }
+            40% { transform: translateX(70px) rotate(28deg) scale(1.25); }
+            100% { transform: translateX(0) rotate(0deg) scale(1); }
+        }
+
+        @keyframes swordSlashLeft {
+            0% { transform: translateX(0) scaleX(-1) rotate(0deg) scale(1); }
+            40% { transform: translateX(-70px) scaleX(-1) rotate(28deg) scale(1.25); }
+            100% { transform: translateX(0) scaleX(-1) rotate(0deg) scale(1); }
+        }
+
+        @keyframes sparkBurst {
+            0% { transform: translate(-50%, -50%) scale(0.3) rotate(0deg); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1.7) rotate(90deg); opacity: 0; }
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        .animate-pop {
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .slash-p1 {
+            animation: swordSlashRight 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .slash-p2 {
+            animation: swordSlashLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .spark-effect {
+            animation: sparkBurst 0.5s ease-out forwards;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+        }
+
+        .rocket-flame {
+            animation: flameFlicker 0.18s infinite alternate;
+            transform-origin: left center;
+        }
+
+        .btn-3d {
+            transition: all 0.1s ease;
+            border-bottom-width: 5px;
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            border-bottom-width: 2px;
+        }
+        .btn-3d:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .space-bg {
+            background-color: #090d16;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+                radial-gradient(rgba(255,255,255,.4), rgba(255,255,255,.1) 2px, transparent 3px);
+            background-size: 250px 250px, 150px 150px, 350px 350px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+        }
+
+        .tug-sky {
+            background: linear-gradient(180deg, #0ea5e9 0%, #bae6fd 72%, #22c55e 72%, #15803d 100%);
+        }
+
+        .duel-arena-bg {
+            background: radial-gradient(circle at 50% 25%, #312e81 0%, #1e1b4b 55%, #090d16 100%);
+        }
+
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 14px;
+            top: -20px;
+            z-index: 100;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(105vh) rotate(720deg);
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between">
+
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ -->
+    <header class="w-full bg-slate-950/85 backdrop-blur-xl border-b border-cyan-400/20 px-4 py-2.5 flex items-center justify-between text-white z-30 shadow-lg">
+        <div class="flex items-center gap-2.5">
+            <button id="btn-home" onclick="returnToMenu()" class="hidden bg-slate-800 hover:bg-slate-700 border border-white/20 px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm transition">
+                🏠 Меню
+            </button>
+            <div class="flex items-center gap-2">
+                <span class="text-xl sm:text-2xl">🎓</span>
+                <h1 class="font-black text-sm sm:text-lg tracking-tight bg-gradient-to-r from-cyan-300 via-white to-amber-300 bg-clip-text text-transparent">
+                    Русский язык: Битва Умов
+                </h1>
+            </div>
+        </div>
+
+        <!-- Счётчик побед -->
+        <div class="flex items-center gap-2 sm:gap-3 bg-slate-900/90 border border-white/15 px-3 py-1 rounded-2xl text-xs sm:text-sm font-black">
+            <span class="text-cyan-400 truncate max-w-[75px] sm:max-w-[110px]" id="header-p1-name">Игрок 1</span>
+            <span class="bg-blue-600/40 border border-blue-400/50 px-2 py-0.5 rounded-lg text-white" id="header-p1-wins">0</span>
+            <span class="text-slate-500">:</span>
+            <span class="bg-rose-600/40 border border-rose-400/50 px-2 py-0.5 rounded-lg text-white" id="header-p2-wins">0</span>
+            <span class="text-rose-400 truncate max-w-[75px] sm:max-w-[110px]" id="header-p2-name">Игрок 2</span>
+        </div>
+
+        <!-- Кнопки управления звуком и правилами -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+            <button id="btn-sound" onclick="toggleSound()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/15 flex items-center justify-center text-base transition" title="Звук">
+                🔊
+            </button>
+            <button onclick="toggleHelpModal()" class="w-9 h-9 rounded-xl bg-indigo-600 hover:bg-indigo-500 border border-indigo-400/40 flex items-center justify-center font-black text-sm transition" title="Правила">
+                ?
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-6xl mx-auto p-3 sm:p-5 flex flex-col justify-center">
+        <!-- ==================== ЭКРАН 1: ГЛАВНОЕ МЕНЮ ==================== -->
+        <section id="screen-menu" class="animate-pop space-y-5">
+            
+            <!-- Настройка игроков и класса -->
+            <div class="glass-card rounded-3xl p-4 sm:p-6 border-2 border-indigo-400/30">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                    
+                    <!-- Игрок 1 (Синий) -->
+                    <div class="bg-blue-950/70 border-2 border-blue-400/50 rounded-2xl p-3 flex items-center gap-3 shadow-lg shadow-blue-500/10">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 text-white flex items-center justify-center text-2xl shadow-md shrink-0">
+                            🦸‍♂️
+                        </div>
+                        <div class="w-full">
+                            <label class="block text-xs font-extrabold text-cyan-300 uppercase">Игрок 1 (Слева)</label>
+                            <input id="input-p1-name" type="text" value="Игрок 1" maxlength="14" oninput="updateNames()"
+                                class="w-full mt-1 bg-slate-900/90 border border-blue-400/60 rounded-xl px-3 py-1.5 font-bold text-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                        </div>
+                    </div>
+
+                    <!-- Выбор класса -->
+                    <div class="bg-amber-950/60 border-2 border-amber-400/50 rounded-2xl p-3 text-center shadow-lg shadow-amber-500/10">
+                        <label class="block text-xs font-extrabold text-amber-300 uppercase mb-1.5">Выберите уровень (класс)</label>
+                        <div class="grid grid-cols-4 gap-1.5" id="grade-selector">
+                            <button onclick="selectGrade(4)" data-grade="4" class="grade-btn py-2 rounded-xl font-black text-xs sm:text-sm bg-slate-900/90 border-2 border-amber-400/40 text-amber-100 hover:bg-amber-500/20 transition">4 кл</button>
+                            <button onclick="selectGrade(5)" data-grade="5" class="grade-btn py-2 rounded-xl font-black text-xs sm:text-sm bg-amber-500 border-2 border-amber-300 text-slate-950 shadow-sm transition">5 кл</button>
+                            <button onclick="selectGrade(6)" data-grade="6" class="grade-btn py-2 rounded-xl font-black text-xs sm:text-sm bg-slate-900/90 border-2 border-amber-400/40 text-amber-100 hover:bg-amber-500/20 transition">6 кл</button>
+                            <button onclick="selectGrade(0)" data-grade="0" class="grade-btn py-2 rounded-xl font-black text-xs sm:text-sm bg-slate-900/90 border-2 border-amber-400/40 text-amber-100 hover:bg-amber-500/20 transition">Микс</button>
+                        </div>
+                    </div>
+
+                    <!-- Игрок 2 (Красный) -->
+                    <div class="bg-rose-950/70 border-2 border-rose-400/50 rounded-2xl p-3 flex items-center gap-3 shadow-lg shadow-rose-500/10">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center text-2xl shadow-md shrink-0">
+                            🦸‍♀️
+                        </div>
+                        <div class="w-full">
+                            <label class="block text-xs font-extrabold text-rose-300 uppercase">Игрок 2 (Справа)</label>
+                            <input id="input-p2-name" type="text" value="Игрок 2" maxlength="14" oninput="updateNames()"
+                                class="w-full mt-1 bg-slate-900/90 border border-rose-400/60 rounded-xl px-3 py-1.5 font-bold text-white text-sm focus:outline-none focus:ring-2 focus:ring-rose-400">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Карточки выбора игр и словаря -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                
+                <!-- NEW: Рыцарский Дуэль -->
+                <div class="bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 rounded-3xl p-[3px] shadow-xl shadow-orange-500/25 hover:-translate-y-1.5 transition duration-200">
+                    <div class="bg-slate-900/95 rounded-[22px] p-5 h-full flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-black px-3 py-1 rounded-full">⚔️ НОВЫЙ ДУЭЛЬ</span>
+                                <span class="text-3xl animate-float">⚔️</span>
+                            </div>
+                            <h2 class="text-xl font-black text-white mb-1.5">1. Рыцарский Дуэль</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                                Сразись на мечах 1 на 1! Верный ответ наносит удар сопернику, серия ответов активирует 🔥 Критический удар!
+                            </p>
+                        </div>
+                        <button onclick="startGame('duel')" class="btn-3d w-full py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 border-orange-800 text-white font-black text-base shadow-lg">
+                            В БОЙ НА МЕЧАХ! ⚔️ ▶
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Игра 2: Перетягивание каната -->
+                <div class="bg-gradient-to-br from-cyan-400 to-emerald-500 rounded-3xl p-[3px] shadow-xl shadow-emerald-500/20 hover:-translate-y-1.5 transition duration-200">
+                    <div class="bg-slate-900/95 rounded-[22px] p-5 h-full flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 text-xs font-black px-3 py-1 rounded-full">СИЛА ЗНАНИЙ</span>
+                                <span class="text-3xl animate-float">🪢</span>
+                            </div>
+                            <h2 class="text-xl font-black text-white mb-1.5">2. Перетягивание каната</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                                У каждого свой вопрос! Отвечай правильно, чтобы перетянуть канат и соперника через центральную линию на свою сторону!
+                            </p>
+                        </div>
+                        <button onclick="startGame('tug')" class="btn-3d w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 border-emerald-700 text-white font-black text-base shadow-md">
+                            ИГРАТЬ ВДВОЁМ ▶
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Игра 3: Космические гонки -->
+                <div class="bg-gradient-to-br from-indigo-400 to-purple-600 rounded-3xl p-[3px] shadow-xl shadow-indigo-500/25 hover:-translate-y-1.5 transition duration-200">
+                    <div class="bg-slate-900/95 rounded-[22px] p-5 h-full flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-indigo-400/20 border border-indigo-400/40 text-indigo-300 text-xs font-black px-3 py-1 rounded-full">СКОРОСТЬ УМА</span>
+                                <span class="text-3xl animate-float">🚀</span>
+                            </div>
+                            <h2 class="text-xl font-black text-white mb-1.5">3. Гонки на ракетах</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                                Каждый правильный ответ даёт турбо-ускорение твоей ракете! Доберись до финишной планеты быстрее соперника!
+                            </p>
+                        </div>
+                        <button onclick="startGame('race')" class="btn-3d w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 border-indigo-800 text-white font-black text-base shadow-md">
+                            СТАРТ ПОЛЁТА ▶
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Игра 4: Футбол Пенальти -->
+                <div class="bg-gradient-to-br from-lime-400 to-green-600 rounded-3xl p-[3px] shadow-xl shadow-lime-500/20 hover:-translate-y-1.5 transition duration-200">
+                    <div class="bg-slate-900/95 rounded-[22px] p-5 h-full flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-lime-400/20 border border-lime-400/40 text-lime-300 text-xs font-black px-3 py-1 rounded-full">ДО 5 ГОЛОВ</span>
+                                <span class="text-3xl animate-float">⚽</span>
+                            </div>
+                            <h2 class="text-xl font-black text-white mb-1.5">4. Футбол: Пенальти</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                                Ответь правильно на свой вопрос — и твой футболист пробьёт точный удар мимо вратаря! Забей 5 голов первым!
+                            </p>
+                        </div>
+                        <button onclick="startGame('football')" class="btn-3d w-full py-3 rounded-2xl bg-green-600 hover:bg-green-500 border-green-800 text-white font-black text-base shadow-md">
+                            НА ПОЛЕ! ⚽ ▶
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Игра 5: Лопни шарик -->
+                <div class="bg-gradient-to-br from-pink-400 to-rose-600 rounded-3xl p-[3px] shadow-xl shadow-pink-500/20 hover:-translate-y-1.5 transition duration-200">
+                    <div class="bg-slate-900/95 rounded-[22px] p-5 h-full flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-pink-400/20 border border-pink-400/40 text-pink-300 text-xs font-black px-3 py-1 rounded-full">СУПЕР РЕАКЦИЯ</span>
+                                <span class="text-3xl animate-float">🎈</span>
+                            </div>
+                            <h2 class="text-xl font-black text-white mb-1.5">5. Лопни правильный шар!</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                                Разноцветные воздушные шарики с вариантами ответов! Лопни 7 правильных шаров быстрее соперника, чтобы победить!
+                            </p>
+                        </div>
+                        <button onclick="startGame('balloons')" class="btn-3d w-full py-3 rounded-2xl bg-pink-500 hover:bg-pink-400 border-pink-700 text-white font-black text-base shadow-md">
+                            ЛОПАТЬ ШАРЫ! 🎈 ▶
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Игра 6: Блиц-турнир + Slovar -->
+                <div class="bg-gradient-to-br from-teal-400 to-cyan-500 rounded-3xl p-[3px] shadow-xl shadow-teal-500/20 hover:-translate-y-1.5 transition duration-200">
+                    <div class="bg-slate-900/95 rounded-[22px] p-5 h-full flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-teal-400/20 border border-teal-400/40 text-teal-300 text-xs font-black px-3 py-1 rounded-full">ТУРНИР И СЛОВАРЬ</span>
+                                <span class="text-3xl animate-float">⚡</span>
+                            </div>
+                            <h2 class="text-xl font-black text-white mb-1.5">6. Блиц и 500 Словарь</h2>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                                Сыграй в Блиц-турнир на 10 вопросов или выучи 500 русско-узбекских слов по карточкам с озвучкой!
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="startGame('quiz')" class="btn-3d py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 border-amber-700 text-white font-black text-xs sm:text-sm shadow-md">
+                                ⚡ БЛИЦ 10
+                            </button>
+                            <button onclick="openVocabTrainer()" class="btn-3d py-3 rounded-2xl bg-teal-600 hover:bg-teal-500 border-teal-800 text-white font-black text-xs sm:text-sm shadow-md">
+                                📖 СЛОВАРЬ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== ЭКРАН 2: ИГРОВАЯ АРЕНА ==================== -->
+        <section id="screen-game" class="hidden space-y-3 sm:space-y-4">
+            
+            <!-- ВИЗУАЛЬНАЯ СЦЕНА (МЕНЯЕТСЯ В ЗАВИСИМОСТИ ОТ ВЫБРАННОЙ ИГРЫ) -->
+            <div class="w-full rounded-3xl overflow-hidden shadow-2xl border-2 border-white/25 relative">
+                
+                <!-- 0. НОВАЯ СЦЕНА: РЫЦАРСКИЙ ДУЭЛЬ (1 НА 1 НА МЕЧАХ) -->
+                <div id="arena-duel" class="hidden duel-arena-bg h-48 sm:h-56 relative p-4 flex flex-col justify-between overflow-hidden text-white">
+                    <!-- Полоски здоровья (HP) -->
+                    <div class="grid grid-cols-2 gap-4 sm:gap-10 z-10 items-center">
+                        <div>
+                            <div class="flex justify-between text-xs font-black mb-1">
+                                <span class="text-cyan-300" id="duel-label-p1">Игрок 1</span>
+                                <span id="duel-p1-hp-text" class="text-white">100 HP</span>
+                            </div>
+                            <div class="w-full h-4 bg-slate-800 rounded-full p-0.5 border border-cyan-400/50 shadow-inner">
+                                <div id="duel-p1-hp-bar" class="h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full transition-all duration-300" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-black mb-1">
+                                <span id="duel-p2-hp-text" class="text-white">100 HP</span>
+                                <span class="text-rose-300" id="duel-label-p2">Игрок 2</span>
+                            </div>
+                            <div class="w-full h-4 bg-slate-800 rounded-full p-0.5 border border-rose-400/50 shadow-inner flex justify-end">
+                                <div id="duel-p2-hp-bar" class="h-full bg-gradient-to-l from-rose-500 to-pink-500 rounded-full transition-all duration-300" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Поле боя рыцарей -->
+                    <div class="relative flex-1 flex items-end justify-center pb-3">
+                        <!-- Пол арены -->
+                        <div class="absolute bottom-0 inset-x-0 h-5 bg-gradient-to-r from-blue-900/60 via-purple-900/60 to-rose-900/60 border-t border-white/15"></div>
+
+                        <!-- Рыцарь 1 (Синий) -->
+                        <div id="duel-knight-p1" class="relative flex items-center mr-8 sm:mr-16 transition-transform">
+                            <span id="duel-p1-shield" class="hidden text-2xl sm:text-3xl -mr-2 animate-pop">🛡️</span>
+                            <span class="text-5xl sm:text-6xl drop-shadow-[0_0_15px_rgba(56,189,248,0.7)]">🤺</span>
+                            <span class="text-2xl sm:text-3xl -ml-2">🗡️</span>
+                        </div>
+
+                        <!-- Вспышка искр при ударе -->
+                        <div id="duel-sparks" class="hidden absolute left-1/2 top-1/2 text-4xl sm:text-5xl pointer-events-none z-20">
+                            💥
+                        </div>
+
+                        <!-- Рыцарь 2 (Красный) -->
+                        <div id="duel-knight-p2" class="relative flex items-center ml-8 sm:ml-16 transform -scale-x-100 transition-transform">
+                            <span id="duel-p2-shield" class="hidden text-2xl sm:text-3xl -mr-2 animate-pop">🛡️</span>
+                            <span class="text-5xl sm:text-6xl drop-shadow-[0_0_15px_rgba(244,63,94,0.7)]">🤺</span>
+                            <span class="text-2xl sm:text-3xl -ml-2">🗡️</span>
+                        </div>
+                    </div>
+
+                    <div id="duel-banner" class="text-center text-xs font-black text-amber-300 tracking-wide z-10">
+                        ⚔️ 3 верных ответа подряд = КРИТИЧЕСКИЙ УДАР (25 урона)!
+                    </div>
+                </div>
+
+                <!-- 1. СЦЕНА: ПЕРЕТЯГИВАНИЕ КАНАТА -->
+                <div id="arena-tug" class="hidden tug-sky h-44 sm:h-52 relative flex flex-col justify-between p-4">
+                    <div class="flex justify-between items-center z-10">
+                        <span class="bg-blue-600 text-white font-black text-xs sm:text-sm px-3 py-1 rounded-full shadow" id="tug-label-p1">Игрок 1</span>
+                        <span class="bg-white/90 text-slate-800 font-black text-xs px-3 py-1 rounded-full shadow">Перетяни флаг за линию!</span>
+                        <span class="bg-rose-600 text-white font-black text-xs sm:text-sm px-3 py-1 rounded-full shadow" id="tug-label-p2">Игрок 2</span>
+                    </div>
+
+                    <!-- Зоны победы и центр -->
+                    <div class="absolute inset-y-0 left-[14%] w-1 border-l-4 border-dashed border-blue-700/60"></div>
+                    <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-1 bg-white/80"></div>
+                    <div class="absolute inset-y-0 right-[14%] w-1 border-r-4 border-dashed border-rose-700/60"></div>
+
+                    <!-- Движущаяся группа с канатом и персонажами -->
+                    <div id="tug-rope-group" class="absolute bottom-5 left-1/2 -translate-x-1/2 transition-all duration-300 ease-out flex items-center" style="left: 50%;">
+                        <div class="flex flex-col items-center -mr-3 z-10">
+                            <span class="text-4xl sm:text-5xl drop-shadow">🦸‍♂️</span>
+                        </div>
+                        <div class="w-44 sm:w-64 h-3 bg-amber-700 rounded-full border-2 border-amber-900 relative flex items-center justify-center shadow-md">
+                            <div class="w-4 h-7 bg-yellow-400 border-2 border-red-600 rounded-sm shadow animate-bounce"></div>
+                        </div>
+                        <div class="flex flex-col items-center -ml-3 z-10">
+                            <span class="text-4xl sm:text-5xl drop-shadow transform -scale-x-100">🦸‍♀️</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. СЦЕНА: ГОНКИ НА РАКЕТАХ -->
+                <div id="arena-race" class="hidden space-bg h-48 sm:h-56 relative flex flex-col justify-around p-4 text-white">
+                    <div class="absolute inset-y-0 right-8 sm:right-12 w-3 bg-repeat-y opacity-80"
+                         style="background-image: linear-gradient(45deg, #fff 25%, transparent 25%), linear-gradient(-45deg, #fff 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #fff 75%), linear-gradient(-45deg, transparent 75%, #fff 75%); background-size: 12px 12px;">
+                    </div>
+                    <div class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 text-3xl sm:text-4xl">🪐</div>
+
+                    <!-- Дорожка Игрока 1 -->
+                    <div class="relative h-16 border-b border-white/15 flex items-center">
+                        <div id="race-p1-rocket" class="absolute left-2 transition-all duration-500 ease-out flex items-center" style="left: 2%;">
+                            <div class="rocket-flame w-6 h-3 bg-gradient-to-l from-yellow-300 via-orange-500 to-transparent rounded-l-full -mr-1"></div>
+                            <div class="bg-blue-600 border-2 border-blue-300 px-2.5 py-1 rounded-2xl flex items-center gap-1.5 shadow-lg shadow-blue-500/40">
+                                <span class="text-2xl sm:text-3xl transform rotate-45 inline-block">🚀</span>
+                                <span id="race-label-p1" class="font-black text-xs hidden sm:inline">Игрок 1</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Дорожка Игрока 2 -->
+                    <div class="relative h-16 flex items-center">
+                        <div id="race-p2-rocket" class="absolute left-2 transition-all duration-500 ease-out flex items-center" style="left: 2%;">
+                            <div class="rocket-flame w-6 h-3 bg-gradient-to-l from-yellow-300 via-pink-500 to-transparent rounded-l-full -mr-1"></div>
+                            <div class="bg-rose-600 border-2 border-rose-300 px-2.5 py-1 rounded-2xl flex items-center gap-1.5 shadow-lg shadow-rose-500/40">
+                                <span class="text-2xl sm:text-3xl transform rotate-45 inline-block">🛸</span>
+                                <span id="race-label-p2" class="font-black text-xs hidden sm:inline">Игрок 2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. СЦЕНА: БЛИЦ-ТУРНИР -->
+                <div id="arena-quiz" class="hidden bg-gradient-to-r from-indigo-900 via-purple-900 to-indigo-900 h-36 sm:h-44 p-4 flex items-center justify-around text-white">
+                    <div class="text-center bg-blue-600/40 border-2 border-blue-400 rounded-2xl px-5 py-3 w-32 sm:w-44">
+                        <div class="text-xs font-bold text-blue-200 truncate" id="quiz-label-p1">Игрок 1</div>
+                        <div id="quiz-p1-score" class="text-3xl sm:text-5xl font-black text-white mt-1">0</div>
+                        <div class="text-[11px] text-blue-200">очков</div>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="bg-amber-400 text-slate-900 font-black text-xs sm:text-sm px-3 py-1 rounded-full mb-1">
+                            ВОПРОС <span id="quiz-round-num">1</span> / 10
+                        </div>
+                        <div class="text-2xl sm:text-3xl">⚡</div>
+                    </div>
+
+                    <div class="text-center bg-rose-600/40 border-2 border-rose-400 rounded-2xl px-5 py-3 w-32 sm:w-44">
+                        <div class="text-xs font-bold text-rose-200 truncate" id="quiz-label-p2">Игрок 2</div>
+                        <div id="quiz-p2-score" class="text-3xl sm:text-5xl font-black text-white mt-1">0</div>
+                        <div class="text-[11px] text-rose-200">очков</div>
+                    </div>
+                </div>
+
+                <!-- 4. СЦЕНА: ФУТБОЛ ПЕНАЛЬТИ -->
+                <div id="arena-football" class="hidden bg-gradient-to-b from-sky-400 via-sky-300 to-emerald-600 h-44 sm:h-52 relative p-4 flex flex-col justify-between overflow-hidden">
+                    <div class="flex justify-between items-center z-10">
+                        <div class="bg-blue-600 text-white font-black text-xs sm:text-sm px-3 py-1 rounded-full shadow">
+                            <span id="fb-label-p1">Игрок 1</span>: <span id="fb-p1-goals" class="text-amber-300 text-base">0</span> / 5 ⚽
+                        </div>
+                        <span class="bg-white/90 text-slate-800 font-black text-xs px-3 py-1 rounded-full shadow">Забей 5 голов первым!</span>
+                        <div class="bg-rose-600 text-white font-black text-xs sm:text-sm px-3 py-1 rounded-full shadow">
+                            <span id="fb-label-p2">Игрок 2</span>: <span id="fb-p2-goals" class="text-amber-300 text-base">0</span> / 5 ⚽
+                        </div>
+                    </div>
+
+                    <div class="absolute top-11 left-1/2 -translate-x-1/2 w-48 sm:w-64 h-20 border-t-8 border-x-8 border-white rounded-t-lg bg-white/15 flex items-end justify-center pb-1">
+                        <span id="fb-keeper" class="text-3xl sm:text-4xl transition-all duration-300">🧤</span>
+                    </div>
+
+                    <div id="fb-ball" class="absolute bottom-3 left-1/2 -translate-x-1/2 text-3xl sm:text-4xl transition-all duration-500 ease-out drop-shadow-lg">
+                        ⚽
+                    </div>
+
+                    <div id="fb-goal-banner" class="hidden absolute inset-0 bg-emerald-950/60 flex items-center justify-center z-20">
+                        <span class="text-3xl sm:text-5xl font-black text-amber-300 tracking-wider animate-pop drop-shadow">ГОООЛ! ⚽🔥</span>
+                    </div>
+                </div>
+
+                <!-- 5. СЦЕНА: ЛОПНИ ШАРИК -->
+                <div id="arena-balloons" class="hidden bg-gradient-to-b from-cyan-400 via-sky-300 to-indigo-400 h-40 sm:h-48 relative p-4 flex flex-col justify-between">
+                    <div class="flex justify-between items-center z-10">
+                        <span class="bg-blue-600 text-white font-black text-xs sm:text-sm px-3 py-1 rounded-full shadow">
+                            <span id="bal-label-p1">Игрок 1</span>: <span id="bal-p1-score">0</span> / 7 🎈
+                        </span>
+                        <span class="bg-white/90 text-slate-800 font-black text-xs px-3 py-1 rounded-full shadow">Лопни 7 правильных шаров!</span>
+                        <span class="bg-rose-600 text-white font-black text-xs sm:text-sm px-3 py-1 rounded-full shadow">
+                            <span id="bal-label-p2">Игрок 2</span>: <span id="bal-p2-score">0</span> / 7 🎈
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-6 items-center my-auto px-2 sm:px-8">
+                        <div class="bg-white/50 rounded-full h-6 p-1 shadow-inner">
+                            <div id="bal-p1-bar" class="bg-blue-600 h-full rounded-full transition-all duration-300 flex items-center justify-end pr-1.5 text-xs text-white font-black" style="width: 0%;">🎈</div>
+                        </div>
+                        <div class="bg-white/50 rounded-full h-6 p-1 shadow-inner">
+                            <div id="bal-p2-bar" class="bg-rose-600 h-full rounded-full transition-all duration-300 flex items-center justify-end pr-1.5 text-xs text-white font-black" style="width: 0%;">🎈</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ПАНЕЛЬ ОТВЕТОВ ДЛЯ ДВУХ ИГРОКОВ (КАЖДОМУ СВОЙ ВОПРОС) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-5">
+                
+                <!-- ПУЛЬТ ИГРОКА 1 (СИНИЙ) -->
+                <div id="panel-p1" class="bg-blue-600/95 backdrop-blur rounded-3xl p-3.5 sm:p-4 shadow-xl border-4 border-blue-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-white mb-2 px-1">
+                            <span class="font-black text-sm sm:text-base flex items-center gap-1.5">
+                                <span>🦸‍♂️</span> <span id="ctrl-p1-name">Игрок 1</span>
+                                <span id="p1-combo-badge" class="hidden bg-amber-400 text-slate-950 text-[11px] font-black px-2 py-0.5 rounded-full animate-bounce">🔥 x2</span>
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <span id="p1-q-cat" class="text-[10px] bg-blue-900/80 text-blue-200 px-2 py-0.5 rounded-full font-bold uppercase">Тема</span>
+                                <span id="p1-status-badge" class="text-xs bg-blue-800 px-2.5 py-0.5 rounded-full font-bold">Ваш ход!</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-3 sm:p-3.5 mb-2.5 shadow-inner border-2 border-blue-200 text-center">
+                            <h3 id="p1-q-text" class="text-base sm:text-lg font-black text-slate-800 leading-snug">
+                                Загрузка вопроса...
+                            </h3>
+                            <p id="p1-feedback" class="min-h-[18px] text-xs font-extrabold mt-1"></p>
+                        </div>
+                    </div>
+
+                    <div id="p1-options" class="grid grid-cols-2 gap-2"></div>
+                </div>
+
+                <!-- ПУЛЬТ ИГРОКА 2 (КРАСНЫЙ) -->
+                <div id="panel-p2" class="bg-rose-600/95 backdrop-blur rounded-3xl p-3.5 sm:p-4 shadow-xl border-4 border-rose-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-white mb-2 px-1">
+                            <span class="font-black text-sm sm:text-base flex items-center gap-1.5">
+                                <span>🦸‍♀️</span> <span id="ctrl-p2-name">Игрок 2</span>
+                                <span id="p2-combo-badge" class="hidden bg-amber-400 text-slate-950 text-[11px] font-black px-2 py-0.5 rounded-full animate-bounce">🔥 x2</span>
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <span id="p2-q-cat" class="text-[10px] bg-rose-900/80 text-rose-200 px-2 py-0.5 rounded-full font-bold uppercase">Тема</span>
+                                <span id="p2-status-badge" class="text-xs bg-rose-800 px-2.5 py-0.5 rounded-full font-bold">Ваш ход!</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-3 sm:p-3.5 mb-2.5 shadow-inner border-2 border-rose-200 text-center">
+                            <h3 id="p2-q-text" class="text-base sm:text-lg font-black text-slate-800 leading-snug">
+                                Загрузка вопроса...
+                            </h3>
+                            <p id="p2-feedback" class="min-h-[18px] text-xs font-extrabold mt-1"></p>
+                        </div>
+                    </div>
+
+                    <div id="p2-options" class="grid grid-cols-2 gap-2"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================== ЭКРАН 3: ПОБЕДА И РЕЗУЛЬТАТЫ ==================== -->
+        <section id="screen-victory" class="hidden animate-pop">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 max-w-xl mx-auto text-center shadow-2xl border-4 border-amber-400">
+                <div class="text-6xl sm:text-7xl mb-3 animate-float">🏆</div>
+                <span class="bg-amber-100 text-amber-800 font-black text-xs px-3 py-1 rounded-full uppercase tracking-wider">Игра окончена!</span>
+                <h2 id="victory-title" class="text-2xl sm:text-4xl font-black text-slate-800 mt-3 mb-2">
+                    Победил Игрок 1!
+                </h2>
+                <p id="victory-subtitle" class="text-slate-600 font-bold text-sm sm:text-base mb-6">
+                    Отличное знание русского языка!
+                </p>
+
+                <div class="bg-slate-100 rounded-2xl p-4 mb-6 flex items-center justify-around border-2 border-slate-200">
+                    <div>
+                        <div class="text-xs font-bold text-blue-600" id="vic-p1-name">Игрок 1</div>
+                        <div class="text-2xl font-black text-slate-800" id="vic-p1-stat">0</div>
+                    </div>
+                    <div class="text-2xl font-black text-slate-400">:</div>
+                    <div>
+                        <div class="text-xs font-bold text-rose-600" id="vic-p2-name">Игрок 2</div>
+                        <div class="text-2xl font-black text-slate-800" id="vic-p2-stat">0</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button onclick="restartCurrentGame()" class="btn-3d py-3.5 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 border-emerald-700 text-white font-black text-base shadow-lg">
+                        🔄 Сыграть ещё раз
+                    </button>
+                    <button onclick="returnToMenu()" class="btn-3d py-3.5 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 border-indigo-800 text-white font-black text-base shadow-lg">
+                        🏠 Выбрать другую игру
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ЭКРАН 4: KUNLIK 100 TA SLOVAR YODLASH ==================== -->
+        <section id="screen-vocab" class="hidden animate-pop space-y-4">
+            <div class="bg-white/95 backdrop-blur rounded-3xl p-4 sm:p-6 shadow-2xl border-4 border-teal-300/60">
+                
+                <!-- Yuqori sarlavha va kunlik progress -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-teal-100 text-teal-800 text-xs font-black px-3 py-1 rounded-full">KUNLIK MAQSAD: 100 SO‘Z</span>
+                            <span id="vocab-day-badge" class="bg-amber-100 text-amber-800 text-xs font-black px-3 py-1 rounded-full">1-kun</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-800 mt-1.5">📖 Ruscha-O‘zbekcha Slovar Trenajyori</h2>
+                    </div>
+
+                    <!-- Rejimni almashtirish tugmalari -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setVocabTab('cards')" id="tab-vocab-cards" class="px-3.5 py-2 rounded-xl font-black text-xs sm:text-sm bg-teal-600 text-white shadow transition">
+                            🃏 Kartochkalar
+                        </button>
+                        <button onclick="setVocabTab('list')" id="tab-vocab-list" class="px-3.5 py-2 rounded-xl font-black text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            📋 100 ta ro‘yxat
+                        </button>
+                        <button onclick="setVocabTab('quiz')" id="tab-vocab-quiz" class="px-3.5 py-2 rounded-xl font-black text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            🧠 Tekshirish testi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kunni tanlash va Progress bar -->
+                <div class="mt-4 bg-teal-50 border-2 border-teal-200 rounded-2xl p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs font-black text-teal-900 uppercase">To‘plam:</span>
+                        <button onclick="selectVocabSet(0)" data-vset="0" class="vset-btn px-3 py-1.5 rounded-xl font-black text-xs bg-teal-600 text-white">1-kun (1–100)</button>
+                        <button onclick="selectVocabSet(1)" data-vset="1" class="vset-btn px-3 py-1.5 rounded-xl font-black text-xs bg-white text-teal-800 border border-teal-300">2-kun (101–200)</button>
+                        <button onclick="selectVocabSet(2)" data-vset="2" class="vset-btn px-3 py-1.5 rounded-xl font-black text-xs bg-white text-teal-800 border border-teal-300">3-kun (201–300)</button>
+                        <button onclick="selectVocabSet(3)" data-vset="3" class="vset-btn px-3 py-1.5 rounded-xl font-black text-xs bg-white text-teal-800 border border-teal-300">4-kun (301–400) ⭐</button>
+                        <button onclick="selectVocabSet(4)" data-vset="4" class="vset-btn px-3 py-1.5 rounded-xl font-black text-xs bg-white text-teal-800 border border-teal-300">5-kun (401–500) 🔥</button>
+                    </div>
+
+                    <div class="flex-1 max-w-md">
+                        <div class="flex justify-between text-xs font-black text-teal-900 mb-1">
+                            <span>Bugungi yodlangan so‘zlar:</span>
+                            <span id="vocab-progress-text">0 / 100 (0%)</span>
+                        </div>
+                        <div class="w-full h-3.5 bg-white rounded-full overflow-hidden border border-teal-300 p-0.5">
+                            <div id="vocab-progress-bar" class="h-full bg-gradient-to-r from-teal-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1-BO'LIM: KARTOCHKALAR (FLASHCARDS) -->
+                <div id="vocab-view-cards" class="mt-5">
+                    <div class="max-w-lg mx-auto">
+                        <div class="flex items-center justify-between text-xs font-extrabold text-slate-500 mb-2 px-1">
+                            <span id="vocab-card-counter">So‘z: 1 / 100</span>
+                            <span id="vocab-card-status" class="text-amber-600">⏳ Hali yodlanmagan</span>
+                        </div>
+
+                        <!-- Asosiy so'z kartochkasi -->
+                        <div onclick="flipVocabCard()" class="cursor-pointer bg-gradient-to-br from-indigo-600 via-blue-600 to-teal-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl border-4 border-indigo-200 min-h-[230px] flex flex-col items-center justify-center text-center relative transition transform active:scale-[0.99]">
+                            <button onclick="event.stopPropagation(); speakRussianWord();" class="absolute top-4 right-4 bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1 transition" title="Talaffuzni eshitish">
+                                🔊 Eshitish
+                            </button>
+                            <span id="vocab-card-side-label" class="text-[11px] uppercase tracking-widest bg-white/15 px-3 py-0.5 rounded-full font-bold mb-3">
+                                RUSCHA SO‘Z (Tarjima uchun bosing)
+                            </span>
+                            <div id="vocab-card-main" class="text-3xl sm:text-4xl font-black tracking-wide mb-2">
+                                Привет
+                            </div>
+                            <div id="vocab-card-sub" class="text-sm sm:text-base text-teal-100 font-bold">
+                                [privét] • O‘zbekchasini ko‘rish uchun kartochkani bosing
+                            </div>
+                        </div>
+
+                        <!-- Boshqaruv tugmalari -->
+                        <div class="grid grid-cols-3 gap-2.5 mt-4">
+                            <button onclick="prevVocabCard()" class="btn-3d py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 border-slate-400 text-slate-800 font-black text-sm">
+                                ⬅ Oldingi
+                            </button>
+                            <button onclick="toggleLearnedCurrent()" id="btn-mark-learned" class="btn-3d py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 border-emerald-700 text-white font-black text-sm">
+                                ✅ Yodladim!
+                            </button>
+                            <button onclick="nextVocabCard()" class="btn-3d py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 border-indigo-800 text-white font-black text-sm">
+                                Keyingi ➡
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2-BO'LIM: 100 TA SO'Z RO'YXATI -->
+                <div id="vocab-view-list" class="hidden mt-5">
+                    <div class="flex flex-col sm:flex-row gap-2 mb-3">
+                        <input id="vocab-search-input" type="text" oninput="renderVocabList()" placeholder="🔍 So‘z qidirish (ruscha yoki o‘zbekcha)..."
+                            class="flex-1 bg-slate-100 border-2 border-slate-200 rounded-2xl px-4 py-2 text-sm font-bold text-slate-800 focus:outline-none focus:border-teal-500">
+                        <select id="vocab-filter-select" onchange="renderVocabList()" class="bg-slate-100 border-2 border-slate-200 rounded-2xl px-3 py-2 text-sm font-bold text-slate-700">
+                            <option value="all">Barchasi (100 ta)</option>
+                            <option value="unlearned">Yodlanmaganlar</option>
+                            <option value="learned">Yodlanganlar ✅</option>
+                        </select>
+                    </div>
+                    <div id="vocab-list-container" class="max-h-[380px] overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pr-1"></div>
+                </div>
+
+                <!-- 3-BO'LIM: TEKSHIRISH TESTI -->
+                <div id="vocab-view-quiz" class="hidden mt-5">
+                    <div class="max-w-lg mx-auto bg-slate-50 border-2 border-slate-200 rounded-3xl p-5 text-center">
+                        <div class="flex justify-between items-center text-xs font-black text-slate-500 mb-3">
+                            <span>SLOVAR TESTI</span>
+                            <span class="text-teal-700">To‘g‘ri javoblar: <span id="vquiz-score">0</span></span>
+                        </div>
+                        <p class="text-xs font-bold text-slate-500 uppercase">Ushbu ruscha so‘zning tarjimasini toping:</p>
+                        <div class="flex items-center justify-center gap-2 my-3">
+                            <h3 id="vquiz-word" class="text-2xl sm:text-3xl font-black text-indigo-700">Яблоко</h3>
+                            <button onclick="speakVocabQuizWord()" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-800 px-2.5 py-1 rounded-xl text-sm font-black">🔊</button>
+                        </div>
+                        <p id="vquiz-feedback" class="min-h-[20px] text-xs font-black mb-3"></p>
+                        <div id="vquiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО ПОМОЩИ / ПРАВИЛ -->
+    <div id="modal-help" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-4 border-indigo-300 animate-pop">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-black text-slate-800">📖 Как играть вдвоём?</h3>
+                <button onclick="toggleHelpModal()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 font-black text-slate-700">✕</button>
+            </div>
+            <div class="space-y-3 text-sm text-slate-700 font-semibold">
+                <p><strong>1. У каждого свой вопрос:</strong> Слева панель <span class="text-blue-600 font-black">Игрока 1</span>, справа — <span class="text-rose-600 font-black">Игрока 2</span>. Ошибка одного игрока не мешает второму!</p>
+                <p><strong>2. Управление на клавиатуре (для ПК):</strong><br>
+                   • Игрок 1: клавиши <code class="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-bold">Q W E R</code> или <code class="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-bold">1 2 3 4</code><br>
+                   • Игрок 2: клавиши <code class="bg-rose-100 text-rose-800 px-1.5 py-0.5 rounded font-bold">U I O P</code> или <code class="bg-rose-100 text-rose-800 px-1.5 py-0.5 rounded font-bold">7 8 9 0</code>
+                </p>
+                <p><strong>3. Подсказка при ошибке:</strong> Если ответить неправильно, правильный вариант подсветится зелёным, а затем появится следующий вопрос.</p>
+            </div>
+            <button onclick="toggleHelpModal()" class="btn-3d w-full mt-5 py-3 rounded-2xl bg-indigo-600 border-indigo-800 text-white font-black">
+                ПОНЯТНО!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ==================== БАЗА ЛЁГКИХ ВОПРОСОВ ПО РУССКОМУ ЯЗЫКУ (4, 5, 6 КЛАССЫ) ====================
+        const QUESTIONS_BANK = [
+            // --- 4 КЛАСС (32 вопроса) ---
+            { grade: 4, cat: "Орфография", q: "Какая буква пропущена: Ж...раф?", opts: ["и", "ы", "е", "а"], ans: 0 },
+            { grade: 4, cat: "Орфография", q: "Какая буква пропущена: Ч...шка?", opts: ["а", "я", "о", "у"], ans: 0 },
+            { grade: 4, cat: "Орфография", q: "Какая буква пропущена: Щ...ка?", opts: ["у", "ю", "о", "а"], ans: 0 },
+            { grade: 4, cat: "Орфография", q: "Какая буква пропущена: М...шина?", opts: ["а", "о", "е", "у"], ans: 0 },
+            { grade: 4, cat: "Орфография", q: "Какая буква пропущена: С...бака?", opts: ["о", "а", "у", "е"], ans: 0 },
+            { grade: 4, cat: "Орфография", q: "Какая буква пропущена: К...рова?", opts: ["о", "а", "у", "ы"], ans: 0 },
+            { grade: 4, cat: "Орфография", q: "Какая буква пропущена: М...локо?", opts: ["о", "а", "у", "е"], ans: 0 },
+            { grade: 4, cat: "Орфография", q: "Какая буква пропущена: Ш...рокий?", opts: ["и", "ы", "е", "а"], ans: 0 },
+            { grade: 4, cat: "Орфография", q: "Какая буква пропущена: Рощ...?", opts: ["а", "я", "о", "у"], ans: 0 },
+            { grade: 4, cat: "Орфография", q: "Какая буква пропущена: Ч...деса?", opts: ["у", "ю", "о", "а"], ans: 0 },
+            { grade: 4, cat: "Род слов", q: "Яблоко — какой род?", opts: ["Средний род", "Мужской род", "Женский род", "Нет рода"], ans: 0 },
+            { grade: 4, cat: "Род слов", q: "Стол — какой род?", opts: ["Мужской род", "Женский род", "Средний род", "Нет рода"], ans: 0 },
+            { grade: 4, cat: "Род слов", q: "Книга — какой род?", opts: ["Женский род", "Мужской род", "Средний род", "Нет рода"], ans: 0 },
+            { grade: 4, cat: "Род слов", q: "Солнце — какой род?", opts: ["Средний род", "Мужской род", "Женский род", "Нет рода"], ans: 0 },
+            { grade: 4, cat: "Род слов", q: "Мама — какой род?", opts: ["Женский род", "Мужской род", "Средний род", "Нет рода"], ans: 0 },
+            { grade: 4, cat: "Род слов", q: "Кот — какой род?", opts: ["Мужской род", "Женский род", "Средний род", "Нет рода"], ans: 0 },
+            { grade: 4, cat: "Антонимы", q: "Большой ↔ ... (наоборот)", opts: ["маленький", "высокий", "толстый", "длинный"], ans: 0 },
+            { grade: 4, cat: "Антонимы", q: "День ↔ ... (наоборот)", opts: ["ночь", "утро", "вечер", "обед"], ans: 0 },
+            { grade: 4, cat: "Антонимы", q: "Холодный ↔ ... (наоборот)", opts: ["горячий", "мокрый", "сладкий", "ледяной"], ans: 0 },
+            { grade: 4, cat: "Антонимы", q: "Белый ↔ ... (наоборот)", opts: ["чёрный", "красный", "синий", "жёлтый"], ans: 0 },
+            { grade: 4, cat: "Антонимы", q: "Весёлый ↔ ... (наоборот)", opts: ["грустный", "добрый", "смешной", "громкий"], ans: 0 },
+            { grade: 4, cat: "Антонимы", q: "Быстрый ↔ ... (наоборот)", opts: ["медленный", "лёгкий", "сильный", "умный"], ans: 0 },
+            { grade: 4, cat: "Антонимы", q: "Добрый ↔ ... (наоборот)", opts: ["злой", "весёлый", "красивый", "тихий"], ans: 0 },
+            { grade: 4, cat: "Словарь и загадки", q: "Кто говорит «мяу»?", opts: ["Кошка", "Собака", "Корова", "Утка"], ans: 0 },
+            { grade: 4, cat: "Словарь и загадки", q: "Сколько дней в неделе?", opts: ["Семь", "Пять", "Десять", "Шесть"], ans: 0 },
+            { grade: 4, cat: "Словарь и загадки", q: "Какое время года наступает после зимы?", opts: ["Весна", "Лето", "Осень", "Январь"], ans: 0 },
+            { grade: 4, cat: "Словарь и загадки", q: "Чем мы едим суп?", opts: ["Ложкой", "Вилкой", "Ножом", "Карандашом"], ans: 0 },
+            { grade: 4, cat: "Словарь и загадки", q: "Столица России — это город...", opts: ["Москва", "Ташкент", "Самарканд", "Сочи"], ans: 0 },
+            { grade: 4, cat: "Словарь и загадки", q: "Какого цвета трава летом?", opts: ["Зелёного", "Синего", "Красного", "Фиолетового"], ans: 0 },
+            { grade: 4, cat: "Словарь и загадки", q: "Зимой и летом одним цветом. Что это?", opts: ["Ёлка", "Берёза", "Яблоня", "Тюльпан"], ans: 0 },
+            { grade: 4, cat: "Словарь и загадки", q: "Сколько всего букв в русском алфавите?", opts: ["33", "30", "26", "40"], ans: 0 },
+            { grade: 4, cat: "Словарь и загадки", q: "Как называют детёныша собаки?", opts: ["Щенок", "Котёнок", "Телёнок", "Жеребёнок"], ans: 0 },
+
+            // --- 5 КЛАСС (32 вопроса) ---
+            { grade: 5, cat: "Части речи", q: "Бегать — что это за часть речи?", opts: ["Глагол", "Существительное", "Прилагательное", "Местоимение"], ans: 0 },
+            { grade: 5, cat: "Части речи", q: "Красивый — что это за часть речи?", opts: ["Прилагательное", "Глагол", "Существительное", "Предлог"], ans: 0 },
+            { grade: 5, cat: "Части речи", q: "Школа — что это за часть речи?", opts: ["Существительное", "Глагол", "Прилагательное", "Наречие"], ans: 0 },
+            { grade: 5, cat: "Части речи", q: "Прыгать — что это за часть речи?", opts: ["Глагол", "Существительное", "Прилагательное", "Числительное"], ans: 0 },
+            { grade: 5, cat: "Части речи", q: "Добрый — что это за часть речи?", opts: ["Прилагательное", "Существительное", "Глагол", "Союз"], ans: 0 },
+            { grade: 5, cat: "Части речи", q: "Ученик — на какой вопрос отвечает это слово?", opts: ["Кто?", "Что?", "Какой?", "Что делает?"], ans: 0 },
+            { grade: 5, cat: "Части речи", q: "Тетрадь — на какой вопрос отвечает это слово?", opts: ["Что?", "Кто?", "Какая?", "Где?"], ans: 0 },
+            { grade: 5, cat: "Множественное число", q: "Один дом, а много — ...", opts: ["дома", "домы", "доми", "домов"], ans: 0 },
+            { grade: 5, cat: "Множественное число", q: "Одно окно, а много — ...", opts: ["окна", "окны", "окни", "оконы"], ans: 0 },
+            { grade: 5, cat: "Множественное число", q: "Один друг, а много — ...", opts: ["друзья", "други", "друга", "другы"], ans: 0 },
+            { grade: 5, cat: "Множественное число", q: "Один стул, а много — ...", opts: ["стулья", "стулы", "стули", "стула"], ans: 0 },
+            { grade: 5, cat: "Множественное число", q: "Одно яблоко, а много — ...", opts: ["яблоки", "яблока", "яблоков", "яблочи"], ans: 0 },
+            { grade: 5, cat: "Множественное число", q: "Одно дерево, а много — ...", opts: ["деревья", "деревы", "дерева", "дереви"], ans: 0 },
+            { grade: 5, cat: "Мягкий знак (Ь)", q: "Ноч... — нужен ли мягкий знак (Ь)?", opts: ["Да, ночь", "Нет, ноч", "Нужен Ъ", "Не знаю"], ans: 0 },
+            { grade: 5, cat: "Мягкий знак (Ь)", q: "Мяч... — нужен ли мягкий знак (Ь)?", opts: ["Нет, мяч", "Да, мячь", "Нужен Ъ", "Только с буквой Е"], ans: 0 },
+            { grade: 5, cat: "Мягкий знак (Ь)", q: "Мыш... — нужен ли мягкий знак (Ь)?", opts: ["Да, мышь", "Нет, мыш", "Нужен Ъ", "Пишется Ы"], ans: 0 },
+            { grade: 5, cat: "Мягкий знак (Ь)", q: "Врач... — нужен ли мягкий знак (Ь)?", opts: ["Нет, врач", "Да, врачь", "Нужен Ъ", "Пишется И"], ans: 0 },
+            { grade: 5, cat: "Мягкий знак (Ь)", q: "Доч... — нужен ли мягкий знак (Ь)?", opts: ["Да, дочь", "Нет, доч", "Нужен Ъ", "Пишется А"], ans: 0 },
+            { grade: 5, cat: "Безударные гласные", q: "Л...сной (проверочное слово: лес):", opts: ["е", "и", "а", "о"], ans: 0 },
+            { grade: 5, cat: "Безударные гласные", q: "В...да (проверочное слово: воды):", opts: ["о", "а", "у", "е"], ans: 0 },
+            { grade: 5, cat: "Безударные гласные", q: "Гр...бы (проверочное слово: гриб):", opts: ["и", "е", "ы", "а"], ans: 0 },
+            { grade: 5, cat: "Безударные гласные", q: "Сн...говик (проверочное слово: снег):", opts: ["е", "и", "а", "о"], ans: 0 },
+            { grade: 5, cat: "Безударные гласные", q: "М...ря (проверочное слово: море):", opts: ["о", "а", "е", "у"], ans: 0 },
+            { grade: 5, cat: "Синонимы", q: "Друг = ... (похожее по смыслу слово)", opts: ["товарищ", "враг", "сосед", "учитель"], ans: 0 },
+            { grade: 5, cat: "Синонимы", q: "Смелый = ... (похожее по смыслу слово)", opts: ["храбрый", "трусливый", "тихий", "грустный"], ans: 0 },
+            { grade: 5, cat: "Синонимы", q: "Большой = ... (похожее по смыслу слово)", opts: ["огромный", "маленький", "узкий", "короткий"], ans: 0 },
+            { grade: 5, cat: "Синонимы", q: "Идти = ... (похожее по смыслу слово)", opts: ["шагать", "спать", "сидеть", "стоять"], ans: 0 },
+            { grade: 5, cat: "Синонимы", q: "Красивый = ... (похожее по смыслу слово)", opts: ["прекрасный", "страшный", "грязный", "старый"], ans: 0 },
+            { grade: 5, cat: "Правила", q: "Сколько падежей в русском языке?", opts: ["6", "5", "7", "4"], ans: 0 },
+            { grade: 5, cat: "Правила", q: "Как пишется «(не)был» с глаголом?", opts: ["Раздельно (не был)", "Слитно (небыл)", "Через дефис", "Без буквы Е"], ans: 0 },
+            { grade: 5, cat: "Орфография", q: "Какая буква пропущена: ц...плёнок?", opts: ["ы", "и", "е", "а"], ans: 0 },
+            { grade: 5, cat: "Орфография", q: "Какая буква пропущена: ц...рк?", opts: ["и", "ы", "е", "у"], ans: 0 },
+
+            // --- 6 КЛАСС (30 вопросов) ---
+            { grade: 6, cat: "Фразеологизмы", q: "«Кот наплакал» — это значит...", opts: ["Очень мало", "Очень много", "Громко кричать", "Любить кошек"], ans: 0 },
+            { grade: 6, cat: "Фразеологизмы", q: "«Бить баклуши» — это значит...", opts: ["Бездельничать", "Много работать", "Играть в мяч", "Рубить дрова"], ans: 0 },
+            { grade: 6, cat: "Фразеологизмы", q: "«Зарубить на носу» — это значит...", opts: ["Хорошо запомнить", "Поцарапать нос", "Забыть всё", "Обидеться"], ans: 0 },
+            { grade: 6, cat: "Фразеологизмы", q: "«Держать язык за зубами» — это значит...", opts: ["Молчать", "Вкусно есть", "Много болтать", "Кричать"], ans: 0 },
+            { grade: 6, cat: "Фразеологизмы", q: "«Водить за нос» — это значит...", opts: ["Обманывать", "Вести за руку", "Помогать другу", "Гулять в парке"], ans: 0 },
+            { grade: 6, cat: "Фразеологизмы", q: "«Рукой подать» — это значит...", opts: ["Очень близко", "Очень далеко", "Пожать руку", "Подарить подарок"], ans: 0 },
+            { grade: 6, cat: "Фразеологизмы", q: "«Считать ворон» — это значит...", opts: ["Быть невнимательным", "Любить птиц", "Учить математику", "Смотреть кино"], ans: 0 },
+            { grade: 6, cat: "Ударение", q: "Где правильное ударение в слове ЗВОНИТ?", opts: ["звонИт", "звОнит", "Оба верны", "Нет ударения"], ans: 0 },
+            { grade: 6, cat: "Ударение", q: "Где правильное ударение в слове ТОРТЫ?", opts: ["тОрты", "тортЫ", "Оба верны", "тОрта"], ans: 0 },
+            { grade: 6, cat: "Ударение", q: "Где правильное ударение в слове БАНТЫ?", opts: ["бАнты", "бантЫ", "Оба верны", "бАнта"], ans: 0 },
+            { grade: 6, cat: "Ударение", q: "Где правильное ударение в слове КРАСИВЕЕ?", opts: ["красИвее", "красивЕе", "крАсивее", "красивеЕ"], ans: 0 },
+            { grade: 6, cat: "Ударение", q: "Где правильное ударение в слове АЛФАВИТ?", opts: ["алфавИт", "алфАвит", "Алфавит", "Оба верны"], ans: 0 },
+            { grade: 6, cat: "Ударение", q: "Где правильное ударение в слове ШАРФЫ?", opts: ["шАрфы", "шарфЫ", "Оба верны", "шАрфа"], ans: 0 },
+            { grade: 6, cat: "Корень слова", q: "Какой корень в слове «лесной»?", opts: ["лес", "лесной", "ной", "лесн"], ans: 0 },
+            { grade: 6, cat: "Корень слова", q: "Какой корень в слове «водный»?", opts: ["вод", "водн", "ный", "вода"], ans: 0 },
+            { grade: 6, cat: "Корень слова", q: "Какой корень в слове «садовник»?", opts: ["сад", "садов", "ник", "садовн"], ans: 0 },
+            { grade: 6, cat: "Корень слова", q: "Какой корень в слове «грибной»?", opts: ["гриб", "грибн", "ной", "гри"], ans: 0 },
+            { grade: 6, cat: "Корень слова", q: "Какой корень в слове «подснежник»?", opts: ["снеж", "под", "ник", "снег"], ans: 0 },
+            { grade: 6, cat: "Падежи (окончания)", q: "У меня нет кого? (брат) → Нет ...", opts: ["брата", "брату", "братом", "о брате"], ans: 0 },
+            { grade: 6, cat: "Падежи (окончания)", q: "Я вижу кого? (сестра) → Вижу ...", opts: ["сестру", "сестре", "сестрой", "сестры"], ans: 0 },
+            { grade: 6, cat: "Падежи (окончания)", q: "Утром я иду куда? (школа) → Иду в ...", opts: ["школу", "школе", "школой", "школы"], ans: 0 },
+            { grade: 6, cat: "Падежи (окончания)", q: "Мы пишем чем? (ручка) → Пишем ...", opts: ["ручкой", "ручку", "ручке", "ручки"], ans: 0 },
+            { grade: 6, cat: "Падежи (окончания)", q: "Книга лежит на чём? (стол) → На ...", opts: ["столе", "столу", "столом", "стола"], ans: 0 },
+            { grade: 6, cat: "Приставки ПРЕ/ПРИ", q: "Какая буква пропущена: пр...ехать в город?", opts: ["и", "е", "а", "о"], ans: 0 },
+            { grade: 6, cat: "Приставки ПРЕ/ПРИ", q: "Какая буква пропущена: пр...школьный двор?", opts: ["и", "е", "ы", "а"], ans: 0 },
+            { grade: 6, cat: "Приставки ПРЕ/ПРИ", q: "Какая буква пропущена: пр...красный день?", opts: ["е", "и", "а", "о"], ans: 0 },
+            { grade: 6, cat: "Орфография", q: "Сколько Н пишется в слове «деревя...ый»?", opts: ["нн", "н", "ннн", "без н"], ans: 0 },
+            { grade: 6, cat: "Орфография", q: "Как правильно пишется число 11?", opts: ["одиннадцать", "одинадцать", "одиннацать", "адиннадцать"], ans: 0 },
+            { grade: 6, cat: "Род слов", q: "Определите род слова «кофе»:", opts: ["Мужской род", "Средний род", "Женский род", "Нет рода"], ans: 0 },
+            { grade: 6, cat: "Род слов", q: "Определите род слова «метро»:", opts: ["Средний род", "Мужской род", "Женский род", "Нет рода"], ans: 0 }
+        ];
+
+        // ==================== ЗВУКОВОЙ СИНТЕЗАТОР (WEB AUDIO API) ====================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, type, duration, delay = 0, vol = 0.15) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration);
+            } catch (e) {}
+        }
+
+        function sfxCorrect() {
+            playTone(523.25, 'sine', 0.12, 0, 0.2);
+            playTone(659.25, 'sine', 0.12, 0.08, 0.2);
+            playTone(783.99, 'triangle', 0.22, 0.16, 0.22);
+        }
+
+        function sfxWrong() {
+            playTone(180, 'sawtooth', 0.18, 0, 0.18);
+            playTone(140, 'sawtooth', 0.25, 0.12, 0.18);
+        }
+
+        function sfxVictory() {
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((n, idx) => {
+                playTone(n, 'triangle', 0.25, idx * 0.12, 0.25);
+            });
+            playTone(1046.50, 'sine', 0.5, 0.5, 0.25);
+        }
+
+        function sfxSwordClash() {
+            playTone(880, 'sawtooth', 0.08, 0, 0.22);
+            playTone(1320, 'triangle', 0.14, 0.04, 0.25);
+            playTone(440, 'square', 0.12, 0.07, 0.15);
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        // ==================== СОСТОЯНИЕ ИГРЫ ====================
+        const state = {
+            p1Name: "Игрок 1",
+            p2Name: "Игрок 2",
+            p1Wins: 0,
+            p2Wins: 0,
+            selectedGrade: 5,
+            currentMode: null,
+            questionPool: [],
+            gameEnded: false,
+            p1Question: null,
+            p2Question: null,
+            p1Locked: false,
+            p2Locked: false,
+            p1Streak: 0,
+            p2Streak: 0,
+
+            duelP1Hp: 100,
+            duelP2Hp: 100,
+            tugPosition: 50,
+            raceP1: 2,
+            raceP2: 2,
+            quizP1Turn: 1,
+            quizP2Turn: 1,
+            quizMaxRounds: 10,
+            quizP1Score: 0,
+            quizP2Score: 0,
+            fbP1Goals: 0,
+            fbP2Goals: 0,
+            balP1Score: 0,
+            balP2Score: 0
+        };
+
+        // ==================== НАВИГАЦИЯ И ИНТЕРФЕЙС ====================
+        function updateNames() {
+            const p1Val = document.getElementById('input-p1-name').value.trim();
+            const p2Val = document.getElementById('input-p2-name').value.trim();
+            state.p1Name = p1Val || "Игрок 1";
+            state.p2Name = p2Val || "Игрок 2";
+
+            document.getElementById('header-p1-name').textContent = state.p1Name;
+            document.getElementById('header-p2-name').textContent = state.p2Name;
+            document.getElementById('ctrl-p1-name').textContent = state.p1Name;
+            document.getElementById('ctrl-p2-name').textContent = state.p2Name;
+            document.getElementById('duel-label-p1').textContent = state.p1Name;
+            document.getElementById('duel-label-p2').textContent = state.p2Name;
+            document.getElementById('tug-label-p1').textContent = state.p1Name;
+            document.getElementById('tug-label-p2').textContent = state.p2Name;
+            document.getElementById('race-label-p1').textContent = state.p1Name;
+            document.getElementById('race-label-p2').textContent = state.p2Name;
+            document.getElementById('quiz-label-p1').textContent = state.p1Name;
+            document.getElementById('quiz-label-p2').textContent = state.p2Name;
+            document.getElementById('fb-label-p1').textContent = state.p1Name;
+            document.getElementById('fb-label-p2').textContent = state.p2Name;
+            document.getElementById('bal-label-p1').textContent = state.p1Name;
+            document.getElementById('bal-label-p2').textContent = state.p2Name;
+        }
+
+        function loadPlayerQuestion(playerNum) {
+            if (state.gameEnded) return;
+            const qObj = getNextQuestion();
+
+            if (playerNum === 1) {
+                state.p1Question = qObj;
+                state.p1Locked = false;
+            } else {
+                state.p2Question = qObj;
+                state.p2Locked = false;
+            }
+
+            document.getElementById(`p${playerNum}-q-cat`).textContent = `${qObj.cat} • ${qObj.grade} кл`;
+            document.getElementById(`p${playerNum}-q-text`).textContent = qObj.q;
+            document.getElementById(`p${playerNum}-feedback`).textContent = "";
+
+            const badge = document.getElementById(`p${playerNum}-status-badge`);
+            badge.textContent = "Ваш ход!";
+            badge.className = playerNum === 1
+                ? "text-xs bg-blue-800 text-white px-2.5 py-0.5 rounded-full font-bold"
+                : "text-xs bg-rose-800 text-white px-2.5 py-0.5 rounded-full font-bold";
+
+            const optionsContainer = document.getElementById(`p${playerNum}-options`);
+            optionsContainer.innerHTML = "";
+            const keyHints = playerNum === 1 ? ['Q', 'W', 'E', 'R'] : ['U', 'I', 'O', 'P'];
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `btn-p${playerNum}-${idx}`;
+                btn.className = "btn-3d bg-white hover:bg-amber-50 border-slate-300 text-slate-800 rounded-2xl p-3 sm:p-3.5 font-extrabold text-sm sm:text-base shadow-md flex items-center justify-between text-left transition";
+                btn.innerHTML = `
+                    <span class="truncate pr-1">${opt.text}</span>
+                    <span class="hidden sm:inline-block text-[10px] font-black px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 shrink-0">${keyHints[idx]}</span>
+                `;
+                btn.onclick = () => handlePlayerAnswer(playerNum, idx);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function restartCurrentGame() {
+            if (state.currentMode) {
+                startGame(state.currentMode);
+            } else {
+                returnToMenu();
+            }
+        }
+
+        function selectGrade(grade) {
+            state.selectedGrade = grade;
+            document.querySelectorAll('.grade-btn').forEach(btn => {
+                const g = parseInt(btn.getAttribute('data-grade'), 10);
+                if (g === grade) {
+                    btn.className = "grade-btn py-2 rounded-xl font-black text-xs sm:text-sm bg-amber-500 border-2 border-amber-300 text-slate-950 shadow-sm transition";
+                } else {
+                    btn.className = "grade-btn py-2 rounded-xl font-black text-xs sm:text-sm bg-slate-900/90 border-2 border-amber-400/40 text-amber-100 hover:bg-amber-500/20 transition";
+                }
+            });
+        }
+
+        function showScreen(screenId) {
+            ['screen-menu', 'screen-game', 'screen-victory', 'screen-vocab'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+
+            const homeBtn = document.getElementById('btn-home');
+            if (screenId === 'screen-menu') {
+                homeBtn.classList.add('hidden');
+            } else {
+                homeBtn.classList.remove('hidden');
+            }
+        }
+
+        function returnToMenu() {
+            state.currentMode = null;
+            state.gameEnded = true;
+            showScreen('screen-menu');
+        }
+
+        function toggleHelpModal() {
+            const modal = document.getElementById('modal-help');
+            modal.classList.toggle('hidden');
+        }
+
+        // ==================== ПОДГОТОВКА ВОПРОСОВ ====================
+        function refillQuestionPool() {
+            let filtered = state.selectedGrade === 0
+                ? [...QUESTIONS_BANK]
+                : QUESTIONS_BANK.filter(item => item.grade === state.selectedGrade);
+
+            for (let i = filtered.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
+            }
+            state.questionPool = filtered;
+        }
+
+        function getNextQuestion() {
+            if (state.questionPool.length === 0) {
+                refillQuestionPool();
+            }
+            const raw = state.questionPool.pop();
+            const optionsWithFlag = raw.opts.map((text, idx) => ({
+                text,
+                isCorrect: idx === raw.ans
+            }));
+            for (let i = optionsWithFlag.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [optionsWithFlag[i], optionsWithFlag[j]] = [optionsWithFlag[j], optionsWithFlag[i]];
+            }
+            return {
+                grade: raw.grade,
+                cat: raw.cat,
+                q: raw.q,
+                options: optionsWithFlag
+            };
+        }
+
+        // ==================== ЗАПУСК РЕЖИМА ИГРЫ ====================
+        function startGame(mode) {
+            initAudio();
+            updateNames();
+            state.currentMode = mode;
+            state.gameEnded = false;
+            state.p1Streak = 0;
+            state.p2Streak = 0;
+            updateComboBadges();
+            refillQuestionPool();
+
+            ['arena-duel', 'arena-tug', 'arena-race', 'arena-quiz', 'arena-football', 'arena-balloons'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+
+            if (mode === 'duel') {
+                state.duelP1Hp = 100;
+                state.duelP2Hp = 100;
+                document.getElementById('arena-duel').classList.remove('hidden');
+                document.getElementById('duel-banner').textContent = "⚔️ 3 верных ответа подряд = КРИТИЧЕСКИЙ УДАР (25 урона)!";
+                updateDuelVisuals();
+            } else if (mode === 'tug') {
+                state.tugPosition = 50;
+                document.getElementById('arena-tug').classList.remove('hidden');
+                updateTugVisuals();
+            } else if (mode === 'race') {
+                state.raceP1 = 2;
+                state.raceP2 = 2;
+                document.getElementById('arena-race').classList.remove('hidden');
+                updateRaceVisuals();
+            } else if (mode === 'quiz') {
+                state.quizP1Turn = 1;
+                state.quizP2Turn = 1;
+                state.quizP1Score = 0;
+                state.quizP2Score = 0;
+                document.getElementById('arena-quiz').classList.remove('hidden');
+                updateQuizVisuals();
+            } else if (mode === 'football') {
+                state.fbP1Goals = 0;
+                state.fbP2Goals = 0;
+                document.getElementById('arena-football').classList.remove('hidden');
+                document.getElementById('fb-goal-banner').classList.add('hidden');
+                resetFootballPitch();
+                updateFootballVisuals();
+            } else if (mode === 'balloons') {
+                state.balP1Score = 0;
+                state.balP2Score = 0;
+                document.getElementById('arena-balloons').classList.remove('hidden');
+                updateBalloonVisuals();
+            }
+
+            showScreen('screen-game');
+            loadPlayerQuestion(1);
+            loadPlayerQuestion(2);
+        }
+
+        function updateComboBadges() {
+            [1, 2].forEach(num => {
+                const streak = num === 1 ? state.p1Streak : state.p2Streak;
+                const badge = document.getElementById(`p${num}-combo-badge`);
+                if (streak >= 2) {
+                    badge.textContent = `🔥 x${streak}`;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            });
+        }
+
+        // ==================== ОБРАБОТКА ОТВЕТА ИГРОКА (НЕЗАВИСИМО ДРУГ ОТ ДРУГА) ====================
+        function handlePlayerAnswer(playerNum, optionIdx) {
+            if (!state.currentMode || state.gameEnded) return;
+            if (playerNum === 1 && state.p1Locked) return;
+            if (playerNum === 2 && state.p2Locked) return;
+
+            const qObj = playerNum === 1 ? state.p1Question : state.p2Question;
+            if (!qObj) return;
+
+            if (playerNum === 1) state.p1Locked = true;
+            else state.p2Locked = true;
+
+            const chosen = qObj.options[optionIdx];
+            const btn = document.getElementById(`btn-p${playerNum}-${optionIdx}`);
+            const feedbackEl = document.getElementById(`p${playerNum}-feedback`);
+            const badge = document.getElementById(`p${playerNum}-status-badge`);
+
+            if (chosen.isCorrect) {
+                sfxCorrect();
+                if (playerNum === 1) state.p1Streak++;
+                else state.p2Streak++;
+                updateComboBadges();
+
+                qObj.options.forEach((o, i) => {
+                    if (o.isCorrect) {
+                        const b = document.getElementById(`btn-p${playerNum}-${i}`);
+                        if (b) b.className = "btn-3d bg-emerald-500 border-emerald-700 text-white rounded-2xl p-3 sm:p-3.5 font-black text-sm sm:text-base shadow-md flex items-center justify-between";
+                    }
+                });
+
+                badge.textContent = "✅ Верно!";
+                badge.className = "text-xs bg-emerald-500 text-white px-2.5 py-0.5 rounded-full font-black";
+                feedbackEl.textContent = "✅ Отлично! Правильный ответ!";
+                feedbackEl.className = "min-h-[18px] text-xs font-black text-emerald-600 mt-1";
+
+                applyModeReward(playerNum, true);
+
+            } else {
+                sfxWrong();
+                if (playerNum === 1) state.p1Streak = 0;
+                else state.p2Streak = 0;
+                updateComboBadges();
+
+                if (btn) {
+                    btn.className = "btn-3d bg-red-600 border-red-800 text-white rounded-2xl p-3 sm:p-3.5 font-extrabold text-sm sm:text-base shadow-md flex items-center justify-between animate-shake";
+                }
+
+                let correctAnswerText = "";
+                qObj.options.forEach((o, i) => {
+                    if (o.isCorrect) {
+                        correctAnswerText = o.text;
+                        const b = document.getElementById(`btn-p${playerNum}-${i}`);
+                        if (b) b.className = "btn-3d bg-emerald-500 border-emerald-700 text-white rounded-2xl p-3 sm:p-3.5 font-black text-sm sm:text-base shadow-md flex items-center justify-between";
+                    }
+                });
+
+                badge.textContent = "❌ Ошибка";
+                badge.className = "text-xs bg-amber-400 text-slate-900 px-2.5 py-0.5 rounded-full font-black";
+                feedbackEl.textContent = `❌ Верно: «${correctAnswerText}»`;
+                feedbackEl.className = "min-h-[18px] text-xs font-black text-rose-600 mt-1";
+
+                const panel = document.getElementById(`panel-p${playerNum}`);
+                panel.classList.add('animate-shake');
+                setTimeout(() => panel.classList.remove('animate-shake'), 400);
+
+                applyModeReward(playerNum, false);
+            }
+        }
+
+        // ==================== ЛОГИКА ОЧКОВ И ПОБЕДЫ ДЛЯ КАЖДОГО ИГРОКА ОТДЕЛЬНО ====================
+        function applyModeReward(playerNum, isCorrect) {
+            if (state.currentMode === 'duel') {
+                if (isCorrect) {
+                    const streak = playerNum === 1 ? state.p1Streak : state.p2Streak;
+                    const isCrit = streak >= 3;
+                    const damage = isCrit ? 25 : 15;
+                    sfxSwordClash();
+                    animateDuelAttack(playerNum, damage, isCrit);
+
+                    if (playerNum === 1) state.duelP2Hp = Math.max(0, state.duelP2Hp - damage);
+                    else state.duelP1Hp = Math.max(0, state.duelP1Hp - damage);
+                    updateDuelVisuals();
+
+                    if (state.duelP2Hp <= 0) {
+                        setTimeout(() => declareWinner(1, "Блестящая победа на мечах в рыцарском поединке! ⚔️"), 650);
+                        return;
+                    } else if (state.duelP1Hp <= 0) {
+                        setTimeout(() => declareWinner(2, "Блестящая победа на мечах в рыцарском поединке! ⚔️"), 650);
+                        return;
+                    }
+                } else {
+                    animateDuelShield(playerNum);
+                }
+                setTimeout(() => loadPlayerQuestion(playerNum), isCorrect ? 650 : 1400);
+
+            } else if (state.currentMode === 'tug') {
+                if (isCorrect) {
+                    state.tugPosition += (playerNum === 1 ? -9.5 : 9.5);
+                    updateTugVisuals();
+
+                    if (state.tugPosition <= 12) {
+                        setTimeout(() => declareWinner(1, "Мощная победа в перетягивании каната!"), 600);
+                        return;
+                    } else if (state.tugPosition >= 88) {
+                        setTimeout(() => declareWinner(2, "Мощная победа в перетягивании каната!"), 600);
+                        return;
+                    }
+                }
+                setTimeout(() => loadPlayerQuestion(playerNum), isCorrect ? 650 : 1400);
+
+            } else if (state.currentMode === 'race') {
+                if (isCorrect) {
+                    const streak = playerNum === 1 ? state.p1Streak : state.p2Streak;
+                    const boost = streak >= 3 ? 18 : 14;
+                    if (playerNum === 1) state.raceP1 = Math.min(84, state.raceP1 + boost);
+                    else state.raceP2 = Math.min(84, state.raceP2 + boost);
+                    updateRaceVisuals();
+
+                    if (state.raceP1 >= 84) {
+                        setTimeout(() => declareWinner(1, "Ракета прилетела к финишу первой!"), 600);
+                        return;
+                    } else if (state.raceP2 >= 84) {
+                        setTimeout(() => declareWinner(2, "Ракета прилетела к финишу первой!"), 600);
+                        return;
+                    }
+                }
+                setTimeout(() => loadPlayerQuestion(playerNum), isCorrect ? 650 : 1400);
+
+            } else if (state.currentMode === 'quiz') {
+                if (isCorrect) {
+                    const streak = playerNum === 1 ? state.p1Streak : state.p2Streak;
+                    const pts = streak >= 3 ? 15 : 10;
+                    if (playerNum === 1) state.quizP1Score += pts;
+                    else state.quizP2Score += pts;
+                }
+                if (playerNum === 1) state.quizP1Turn++;
+                else state.quizP2Turn++;
+                updateQuizVisuals();
+
+                if (state.quizP1Turn > state.quizMaxRounds && state.quizP2Turn > state.quizMaxRounds) {
+                    setTimeout(() => {
+                        if (state.quizP1Score > state.quizP2Score) {
+                            declareWinner(1, `Счёт: ${state.quizP1Score} против ${state.quizP2Score}!`);
+                        } else if (state.quizP2Score > state.quizP1Score) {
+                            declareWinner(2, `Счёт: ${state.quizP2Score} против ${state.quizP1Score}!`);
+                        } else {
+                            declareWinner(0, `Боевая ничья со счётом ${state.quizP1Score}:${state.quizP2Score}!`);
+                        }
+                    }, 900);
+                    return;
+                }
+
+                const myTurn = playerNum === 1 ? state.quizP1Turn : state.quizP2Turn;
+                if (myTurn <= state.quizMaxRounds) {
+                    setTimeout(() => loadPlayerQuestion(playerNum), isCorrect ? 650 : 1400);
+                } else {
+                    setTimeout(() => {
+                        if (state.gameEnded) return;
+                        document.getElementById(`p${playerNum}-q-text`).textContent = "Все 10 вопросов пройдены! Ждём соперника... ⏳";
+                        document.getElementById(`p${playerNum}-feedback`).textContent = "";
+                        document.getElementById(`p${playerNum}-options`).innerHTML = "";
+                    }, isCorrect ? 650 : 1400);
+                }
+
+            } else if (state.currentMode === 'football') {
+                if (isCorrect) {
+                    if (playerNum === 1) state.fbP1Goals++;
+                    else state.fbP2Goals++;
+                    animateFootballGoal(playerNum);
+                    updateFootballVisuals();
+
+                    if (state.fbP1Goals >= 5) {
+                        setTimeout(() => declareWinner(1, `Победа в серии пенальти со счётом ${state.fbP1Goals}:${state.fbP2Goals}! ⚽`), 850);
+                        return;
+                    } else if (state.fbP2Goals >= 5) {
+                        setTimeout(() => declareWinner(2, `Победа в серии пенальти со счётом ${state.fbP2Goals}:${state.fbP1Goals}! ⚽`), 850);
+                        return;
+                    }
+                    setTimeout(() => {
+                        resetFootballPitch();
+                        loadPlayerQuestion(playerNum);
+                    }, 950);
+                } else {
+                    setTimeout(() => loadPlayerQuestion(playerNum), 1400);
+                }
+
+            } else if (state.currentMode === 'balloons') {
+                if (isCorrect) {
+                    if (playerNum === 1) state.balP1Score++;
+                    else state.balP2Score++;
+                    updateBalloonVisuals();
+
+                    if (state.balP1Score >= 7) {
+                        setTimeout(() => declareWinner(1, `Молниеносная реакция! Лопнуто 7 шаров! 🎈`), 650);
+                        return;
+                    } else if (state.balP2Score >= 7) {
+                        setTimeout(() => declareWinner(2, `Молниеносная реакция! Лопнуто 7 шаров! 🎈`), 650);
+                        return;
+                    }
+                }
+                setTimeout(() => loadPlayerQuestion(playerNum), isCorrect ? 650 : 1400);
+            }
+        }
+
+        function updateTugVisuals() {
+            const group = document.getElementById('tug-rope-group');
+            group.style.left = `${state.tugPosition}%`;
+        }
+
+        function updateDuelVisuals() {
+            document.getElementById('duel-p1-hp-text').textContent = `${state.duelP1Hp} HP`;
+            document.getElementById('duel-p2-hp-text').textContent = `${state.duelP2Hp} HP`;
+            document.getElementById('duel-p1-hp-bar').style.width = `${state.duelP1Hp}%`;
+            document.getElementById('duel-p2-hp-bar').style.width = `${state.duelP2Hp}%`;
+        }
+
+        function animateDuelAttack(attackerNum, damage, isCrit) {
+            const attacker = document.getElementById(`duel-knight-p${attackerNum}`);
+            const defenderNum = attackerNum === 1 ? 2 : 1;
+            const defender = document.getElementById(`duel-knight-p${defenderNum}`);
+            const sparks = document.getElementById('duel-sparks');
+            const banner = document.getElementById('duel-banner');
+            const attackerName = attackerNum === 1 ? state.p1Name : state.p2Name;
+
+            attacker.classList.remove('slash-p1', 'slash-p2');
+            void attacker.offsetWidth;
+            attacker.classList.add(attackerNum === 1 ? 'slash-p1' : 'slash-p2');
+
+            sparks.textContent = isCrit ? '🔥💥⚡' : '💥✨';
+            sparks.classList.remove('hidden', 'spark-effect');
+            void sparks.offsetWidth;
+            sparks.classList.add('spark-effect');
+
+            defender.classList.add('animate-shake');
+            setTimeout(() => defender.classList.remove('animate-shake'), 400);
+
+            banner.textContent = isCrit
+                ? `🔥 КРИТИЧЕСКИЙ УДАР! ${attackerName} наносит -${damage} HP!`
+                : `⚔️ Точный выпад! ${attackerName} наносит -${damage} HP!`;
+        }
+
+        function animateDuelShield(playerNum) {
+            const shield = document.getElementById(`duel-p${playerNum}-shield`);
+            shield.classList.remove('hidden');
+            setTimeout(() => shield.classList.add('hidden'), 1100);
+        }
+
+        function updateRaceVisuals() {
+            document.getElementById('race-p1-rocket').style.left = `${state.raceP1}%`;
+            document.getElementById('race-p2-rocket').style.left = `${state.raceP2}%`;
+        }
+
+        function updateQuizVisuals() {
+            document.getElementById('quiz-p1-score').textContent = state.quizP1Score;
+            document.getElementById('quiz-p2-score').textContent = state.quizP2Score;
+            const currentDisplayRound = Math.min(state.quizMaxRounds, Math.max(state.quizP1Turn, state.quizP2Turn));
+            document.getElementById('quiz-round-num').textContent = currentDisplayRound;
+        }
+
+        function updateFootballVisuals() {
+            document.getElementById('fb-p1-goals').textContent = state.fbP1Goals;
+            document.getElementById('fb-p2-goals').textContent = state.fbP2Goals;
+        }
+
+        function animateFootballGoal(playerNum) {
+            const ball = document.getElementById('fb-ball');
+            const keeper = document.getElementById('fb-keeper');
+            const banner = document.getElementById('fb-goal-banner');
+
+            ball.style.bottom = '58%';
+            ball.style.left = playerNum === 1 ? '43%' : '57%';
+            ball.style.transform = 'translate(-50%, 0) scale(0.75) rotate(360deg)';
+            keeper.style.transform = playerNum === 1 ? 'translateX(45px) rotate(25deg)' : 'translateX(-45px) rotate(-25deg)';
+
+            setTimeout(() => {
+                banner.classList.remove('hidden');
+            }, 250);
+        }
+
+        function resetFootballPitch() {
+            const ball = document.getElementById('fb-ball');
+            const keeper = document.getElementById('fb-keeper');
+            const banner = document.getElementById('fb-goal-banner');
+            banner.classList.add('hidden');
+            ball.style.bottom = '12px';
+            ball.style.left = '50%';
+            ball.style.transform = 'translate(-50%, 0) scale(1) rotate(0deg)';
+            keeper.style.transform = 'translateX(0) rotate(0deg)';
+        }
+
+        function updateBalloonVisuals() {
+            document.getElementById('bal-p1-score').textContent = state.balP1Score;
+            document.getElementById('bal-p2-score').textContent = state.balP2Score;
+            document.getElementById('bal-p1-bar').style.width = `${(state.balP1Score / 7) * 100}%`;
+            document.getElementById('bal-p2-bar').style.width = `${(state.balP2Score / 7) * 100}%`;
+        }
+
+        // ==================== ЭКРАН ПОБЕДЫ И КОНФЕТТИ ====================
+        function declareWinner(winnerNum, subtitle) {
+            if (state.gameEnded) return;
+            state.gameEnded = true;
+            sfxVictory();
+            spawnConfetti();
+
+            if (winnerNum === 1) state.p1Wins++;
+            else if (winnerNum === 2) state.p2Wins++;
+
+            document.getElementById('header-p1-wins').textContent = state.p1Wins;
+            document.getElementById('header-p2-wins').textContent = state.p2Wins;
+
+            const titleEl = document.getElementById('victory-title');
+            if (winnerNum === 1) {
+                titleEl.textContent = `Победил(а) ${state.p1Name}! 🎉`;
+                titleEl.className = "text-2xl sm:text-4xl font-black text-blue-600 mt-3 mb-2";
+            } else if (winnerNum === 2) {
+                titleEl.textContent = `Победил(а) ${state.p2Name}! 🎉`;
+                titleEl.className = "text-2xl sm:text-4xl font-black text-rose-600 mt-3 mb-2";
+            } else {
+                titleEl.textContent = "Победила Дружба! 🤝";
+                titleEl.className = "text-2xl sm:text-4xl font-black text-amber-600 mt-3 mb-2";
+            }
+
+            document.getElementById('victory-subtitle').textContent = subtitle;
+            document.getElementById('vic-p1-name').textContent = state.p1Name;
+            document.getElementById('vic-p2-name').textContent = state.p2Name;
+            document.getElementById('vic-p1-stat').textContent = `${state.p1Wins} побед`;
+            document.getElementById('vic-p2-stat').textContent = `${state.p2Wins} побед`;
+
+            showScreen('screen-victory');
+        }
+
+        function spawnConfetti() {
+            const colors = ['#3b82f6', '#f43f5e', '#f59e0b', '#10b981', '#8b5cf6'];
+            for (let i = 0; i < 45; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti-piece';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animationDuration = (Math.random() * 2 + 1.8) + 's';
+                conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 4000);
+            }
+        }
+
+        // ==================== УПРАВЛЕНИЕ С КЛАВИАТУРЫ ====================
+        document.addEventListener('keydown', (e) => {
+            if (!state.currentMode || document.getElementById('screen-game').classList.contains('hidden')) return;
+            if (!document.getElementById('modal-help').classList.contains('hidden')) return;
+
+            const code = e.code;
+            if (code === 'KeyQ' || code === 'Digit1') handlePlayerAnswer(1, 0);
+            else if (code === 'KeyW' || code === 'Digit2') handlePlayerAnswer(1, 1);
+            else if (code === 'KeyE' || code === 'Digit3') handlePlayerAnswer(1, 2);
+            else if (code === 'KeyR' || code === 'Digit4') handlePlayerAnswer(1, 3);
+
+            else if (code === 'KeyU' || code === 'Digit7') handlePlayerAnswer(2, 0);
+            else if (code === 'KeyI' || code === 'Digit8') handlePlayerAnswer(2, 1);
+            else if (code === 'KeyO' || code === 'Digit9') handlePlayerAnswer(2, 2);
+            else if (code === 'KeyP' || code === 'Digit0') handlePlayerAnswer(2, 3);
+        });
+
+        // ==================== KUNLIK 100 TA SLOVAR YODLASH MODULI (300 TA SO'Z = 3 KUN x 100 SO'Z) ====================
+        const DAILY_VOCAB_SETS = [
+            // 1-KUN: 100 TA ENG KERAKLI SO'Z (Maktab, oila, tabiat, fe'llar)
+            [
+                { ru: "Привет", uz: "Salom", tr: "privét" }, { ru: "Спасибо", uz: "Rahmat", tr: "spasíbo" },
+                { ru: "Пожалуйста", uz: "Marhamat / Arzimaydi", tr: "pozháluysta" }, { ru: "Извините", uz: "Kechirasiz", tr: "izviníte" },
+                { ru: "До свидания", uz: "Xayr", tr: "do svidániya" }, { ru: "Доброе утро", uz: "Xayrli tong", tr: "dóbroye útro" },
+                { ru: "Добрый день", uz: "Xayrli kun", tr: "dóbriy den" }, { ru: "Добрый вечер", uz: "Xayrli kech", tr: "dóbriy vécher" },
+                { ru: "Спокойной ночи", uz: "Xayrli tun", tr: "spokóynoy nóchi" }, { ru: "Как дела?", uz: "Ishlar qalay?", tr: "kak delá" },
+                { ru: "Хорошо", uz: "Yaxshi", tr: "khoroshó" }, { ru: "Плохо", uz: "Yomon", tr: "plókho" },
+                { ru: "Семья", uz: "Oila", tr: "semyá" }, { ru: "Мама", uz: "Ona / Oyi", tr: "máma" },
+                { ru: "Папа", uz: "Ota / Dada", tr: "pápa" }, { ru: "Брат", uz: "Aka / Uka", tr: "brat" },
+                { ru: "Сестра", uz: "Opa / Singil", tr: "sestrá" }, { ru: "Бабушка", uz: "Buvi", tr: "bábushka" },
+                { ru: "Дедушка", uz: "Bobo", tr: "dédushka" }, { ru: "Друг", uz: "Do‘st", tr: "drug" },
+                { ru: "Подруга", uz: "Dugona", tr: "podrúga" }, { ru: "Ребёнок", uz: "Bola", tr: "rebyónok" },
+                { ru: "Дети", uz: "Bolalar", tr: "déti" }, { ru: "Человек", uz: "Odam / Inson", tr: "chelovék" },
+                { ru: "Люди", uz: "Odamlar", tr: "lyúdi" }, { ru: "Мальчик", uz: "O‘g‘il bola", tr: "málchik" },
+                { ru: "Девочка", uz: "Qiz bola", tr: "dévochka" }, { ru: "Учитель", uz: "O‘qituvchi", tr: "uchítel" },
+                { ru: "Ученик", uz: "O‘quvchi", tr: "ucheník" }, { ru: "Школа", uz: "Maktab", tr: "shkóla" },
+                { ru: "Класс", uz: "Sinf", tr: "klass" }, { ru: "Урок", uz: "Dars", tr: "urók" },
+                { ru: "Перемена", uz: "Tanaffus", tr: "pereména" }, { ru: "Книга", uz: "Kitob", tr: "kníga" },
+                { ru: "Тетрадь", uz: "Daftar", tr: "tetrád" }, { ru: "Ручка", uz: "Ruchka", tr: "rúchka" },
+                { ru: "Карандаш", uz: "Qalam", tr: "karandásh" }, { ru: "Ластик", uz: "O‘chirg‘ich", tr: "lástik" },
+                { ru: "Линейка", uz: "Chizg‘ich", tr: "linéyka" }, { ru: "Портфель", uz: "Maktab sumkasi", tr: "portfél" },
+                { ru: "Доска", uz: "Doska", tr: "doská" }, { ru: "Парта", uz: "Parta", tr: "párta" },
+                { ru: "Оценка", uz: "Baho", tr: "otsénka" }, { ru: "Вопрос", uz: "Savol", tr: "voprós" },
+                { ru: "Ответ", uz: "Javob", tr: "otvét" }, { ru: "Слово", uz: "So‘z", tr: "slóvo" },
+                { ru: "Буква", uz: "Harf", tr: "búkva" }, { ru: "Предложение", uz: "Gap", tr: "predlozhéniye" },
+                { ru: "Ошибка", uz: "Xato", tr: "oshíbka" }, { ru: "Правило", uz: "Qoida", tr: "právilo" },
+                { ru: "Дом", uz: "Uy", tr: "dom" }, { ru: "Комната", uz: "Xona", tr: "kómnata" },
+                { ru: "Дверь", uz: "Eshik", tr: "dver" }, { ru: "Окно", uz: "Deraza", tr: "oknó" },
+                { ru: "Стол", uz: "Stol", tr: "stol" }, { ru: "Стул", uz: "Stul", tr: "stul" },
+                { ru: "Кровать", uz: "Karavot", tr: "krovát" }, { ru: "Зеркало", uz: "Ko‘zgu / Oyna", tr: "zérkalo" },
+                { ru: "Часы", uz: "Soat", tr: "chasý" }, { ru: "Ключ", uz: "Kalit", tr: "klyuch" },
+                { ru: "Вода", uz: "Suv", tr: "vodá" }, { ru: "Хлеб", uz: "Non", tr: "khleb" },
+                { ru: "Молоко", uz: "Sut", tr: "molokó" }, { ru: "Чай", uz: "Choy", tr: "chay" },
+                { ru: "Сахар", uz: "Shakar", tr: "sákhar" }, { ru: "Соль", uz: "Tuz", tr: "sol" },
+                { ru: "Яблоко", uz: "Olma", tr: "yábloko" }, { ru: "Груша", uz: "Nok", tr: "grúsha" },
+                { ru: "Арбуз", uz: "Tarvuz", tr: "arbúz" }, { ru: "Дыня", uz: "Qovun", tr: "dýnya" },
+                { ru: "Виноград", uz: "Uzum", tr: "vinográd" }, { ru: "Картофель", uz: "Kartoshka", tr: "kartófel" },
+                { ru: "Морковь", uz: "Sabzi", tr: "morkóv" }, { ru: "Лук", uz: "Piyoz", tr: "luk" },
+                { ru: "Помидор", uz: "Pomidor", tr: "pomidór" }, { ru: "Огурец", uz: "Bodring", tr: "oguréts" },
+                { ru: "Солнце", uz: "Quyosh", tr: "sólntse" }, { ru: "Луна", uz: "Oy", tr: "luná" },
+                { ru: "Звезда", uz: "Yulduz", tr: "zvezdá" }, { ru: "Небо", uz: "Osmon", tr: "nébo" },
+                { ru: "Облако", uz: "Bulut", tr: "óblako" }, { ru: "Дождь", uz: "Yomg‘ir", tr: "dozhd" },
+                { ru: "Снег", uz: "Qor", tr: "sneg" }, { ru: "Ветер", uz: "Shamol", tr: "véter" },
+                { ru: "Дерево", uz: "Daraxt", tr: "dérevo" }, { ru: "Цветок", uz: "Gul", tr: "tsvetók" },
+                { ru: "Трава", uz: "O‘t / Maysa", tr: "travá" }, { ru: "Гора", uz: "Tog‘", tr: "gorá" },
+                { ru: "Река", uz: "Daryo", tr: "reká" }, { ru: "Море", uz: "Dengiz", tr: "móre" },
+                { ru: "Читать", uz: "O‘qimoq", tr: "chitát" }, { ru: "Писать", uz: "Yozmoq", tr: "pisát" },
+                { ru: "Говорить", uz: "Gapirmoq", tr: "govorít" }, { ru: "Слушать", uz: "Tinglamoq", tr: "slúshat" },
+                { ru: "Смотреть", uz: "Qaramoq / Ko‘rmoq", tr: "smotrét" }, { ru: "Идти", uz: "Bormoq / Yurmoq", tr: "idtí" },
+                { ru: "Бежать", uz: "Yugurmoq", tr: "bezhát" }, { ru: "Думать", uz: "O‘ylamoq", tr: "dúmat" },
+                { ru: "Знать", uz: "Bilmoq", tr: "znat" }, { ru: "Понимать", uz: "Tushunmoq", tr: "ponimát" }
+            ],
+            // 2-KUN: 100 TA SO'Z (Sifatlar, hayvonlar, kiyimlar, shahar, vaqt)
+            [
+                { ru: "Большой", uz: "Katta", tr: "bolshóy" }, { ru: "Маленький", uz: "Kichik", tr: "málenkiy" },
+                { ru: "Новый", uz: "Yangi", tr: "nóviy" }, { ru: "Старый", uz: "Eski / Qari", tr: "stáriy" },
+                { ru: "Красивый", uz: "Chiroyli", tr: "krasíviy" }, { ru: "Умный", uz: "Aqlli", tr: "úmniy" },
+                { ru: "Добрый", uz: "Mehribon", tr: "dóbriy" }, { ru: "Сильный", uz: "Kuchli", tr: "sílniy" },
+                { ru: "Быстрый", uz: "Tez", tr: "býstriy" }, { ru: "Медленный", uz: "Sekin", tr: "médlenniy" },
+                { ru: "Высокий", uz: "Baland", tr: "vysókiy" }, { ru: "Низкий", uz: "Past", tr: "nízkiy" },
+                { ru: "Длинный", uz: "Uzun", tr: "dlínniy" }, { ru: "Короткий", uz: "Qisqa", tr: "korótkiy" },
+                { ru: "Широкий", uz: "Keng", tr: "shirókiy" }, { ru: "Узкий", uz: "Tor", tr: "úzkiy" },
+                { ru: "Тёплый", uz: "Iliq", tr: "tyópliy" }, { ru: "Холодный", uz: "Sovuq", tr: "kholódniy" },
+                { ru: "Горячий", uz: "Issiq", tr: "goryáchiy" }, { ru: "Сладкий", uz: "Shirin", tr: "sládkiy" },
+                { ru: "Кислый", uz: "Nordon", tr: "kísliy" }, { ru: "Солёный", uz: "Sho‘r", tr: "solyóniy" },
+                { ru: "Чистый", uz: "Toza", tr: "chístiy" }, { ru: "Грязный", uz: "Kir / Iflos", tr: "gryázniy" },
+                { ru: "Лёгкий", uz: "Yengil / Oson", tr: "lyógkiy" }, { ru: "Тяжёлый", uz: "Og‘ir", tr: "tyazhyóliy" },
+                { ru: "Белый", uz: "Oq", tr: "béliy" }, { ru: "Чёрный", uz: "Qora", tr: "chyórniy" },
+                { ru: "Красный", uz: "Qizil", tr: "krásniy" }, { ru: "Синий", uz: "Ko‘k", tr: "síniy" },
+                { ru: "Зелёный", uz: "Yashil", tr: "zelyóniy" }, { ru: "Жёлтый", uz: "Sariq", tr: "zhyóltiy" },
+                { ru: "Коричневый", uz: "Jigarrang", tr: "koríchneviy" }, { ru: "Серый", uz: "Kulrang", tr: "sériy" },
+                { ru: "Собака", uz: "It / Kuchuk", tr: "sobáka" }, { ru: "Кошка", uz: "Mushuk", tr: "kóshka" },
+                { ru: "Лошадь", uz: "Ot", tr: "lóshad" }, { ru: "Корова", uz: "Sigir", tr: "koróva" },
+                { ru: "Овца", uz: "Qo‘y", tr: "ovtsá" }, { ru: "Птица", uz: "Qush", tr: "ptítsa" },
+                { ru: "Рыба", uz: "Baliq", tr: "rýba" }, { ru: "Медведь", uz: "Ayiq", tr: "medvéd" },
+                { ru: "Волк", uz: "Bo‘ri", tr: "volk" }, { ru: "Лиса", uz: "Tulki", tr: "lisá" },
+                { ru: "Заяц", uz: "Quyon", tr: "záyats" }, { ru: "Лев", uz: "Sher", tr: "lev" },
+                { ru: "Тигр", uz: "Yo‘lbars", tr: "tigr" }, { ru: "Слон", uz: "Fil", tr: "slon" },
+                { ru: "Одежда", uz: "Kiyim", tr: "odézhda" }, { ru: "Обувь", uz: "Poyabzal", tr: "óbuv" },
+                { ru: "Рубашка", uz: "Ko‘ylak (erkaklar)", tr: "rubáshka" }, { ru: "Платье", uz: "Ko‘ylak (ayollar)", tr: "plátye" },
+                { ru: "Брюки", uz: "Shim", tr: "bryúki" }, { ru: "Куртка", uz: "Kurtka", tr: "kúrtka" },
+                { ru: "Шапка", uz: "Qalpoq / Shapka", tr: "shápka" }, { ru: "Носки", uz: "Paypoq", tr: "noskí" },
+                { ru: "Город", uz: "Shahar", tr: "górod" }, { ru: "Деревня", uz: "Qishloq", tr: "derévnya" },
+                { ru: "Улица", uz: "Ko‘cha", tr: "úlitsa" }, { ru: "Дорога", uz: "Yo‘l", tr: "doróga" },
+                { ru: "Магазин", uz: "Do‘kon", tr: "magazín" }, { ru: "Рынок", uz: "Bozor", tr: "rýnok" },
+                { ru: "Больница", uz: "Kasalxona", tr: "bolnítsa" }, { ru: "Аптека", uz: "Dorixona", tr: "aptéka" },
+                { ru: "Библиотека", uz: "Kutubxona", tr: "bibliotéka" }, { ru: "Парк", uz: "Istirohat bog‘i", tr: "park" },
+                { ru: "Машина", uz: "Mashina", tr: "mashína" }, { ru: "Автобус", uz: "Avtobus", tr: "avtóbus" },
+                { ru: "Поезд", uz: "Poyezd", tr: "póyezd" }, { ru: "Самолёт", uz: "Samolyot", tr: "samolyót" },
+                { ru: "Время", uz: "Vaqt", tr: "vrémya" }, { ru: "Сегодня", uz: "Bugun", tr: "segódnya" },
+                { ru: "Вчера", uz: "Kecha", tr: "vcherá" }, { ru: "Завтра", uz: "Ertaga", tr: "závtra" },
+                { ru: "Утро", uz: "Ertalab", tr: "útro" }, { ru: "День", uz: "Kunduz / Kun", tr: "den" },
+                { ru: "Вечер", uz: "Kechqurun", tr: "vécher" }, { ru: "Ночь", uz: "Tun", tr: "noch" },
+                { ru: "Неделя", uz: "Hafta", tr: "nedélya" }, { ru: "Месяц", uz: "Oy (taqvim)", tr: "mésyats" },
+                { ru: "Год", uz: "Yil", tr: "god" }, { ru: "Весна", uz: "Bahor", tr: "vesná" },
+                { ru: "Лето", uz: "Yoz", tr: "léto" }, { ru: "Осень", uz: "Kuz", tr: "ósen" },
+                { ru: "Зима", uz: "Qish", tr: "zimá" }, { ru: "Понедельник", uz: "Dushanba", tr: "ponedélnik" },
+                { ru: "Вторник", uz: "Seshanba", tr: "vtórnik" }, { ru: "Среда", uz: "Chorshanba", tr: "sredá" },
+                { ru: "Четверг", uz: "Payshanba", tr: "chetvérg" }, { ru: "Пятница", uz: "Juma", tr: "pyátnitsa" },
+                { ru: "Суббота", uz: "Shanba", tr: "subbóta" }, { ru: "Воскресенье", uz: "Yakshanba", tr: "voskresénye" },
+                { ru: "Работать", uz: "Ishlamoq", tr: "rabótat" }, { ru: "Учиться", uz: "O‘qimoq (ta’lim)", tr: "uchítsya" },
+                { ru: "Помогать", uz: "Yordam bermoq", tr: "pomogát" }, { ru: "Играть", uz: "O‘ynamoq", tr: "igrát" },
+                { ru: "Рисовать", uz: "Rasm chizmoq", tr: "risovát" }, { ru: "Петь", uz: "Qo‘shiq aytmoq", tr: "pet" },
+                { ru: "Спать", uz: "Uxlamoq", tr: "spat" }, { ru: "Есть / Кушать", uz: "Ovqatlanmoq", tr: "kúshtat" }
+            ],
+            // 3-KUN: 100 TA SO'Z (Tana a'zolari, kasblar, his-tuyg'ular, olmoshlar, raqamlar)
+            [
+                { ru: "Голова", uz: "Bosh", tr: "golová" }, { ru: "Лицо", uz: "Yuz", tr: "litsó" },
+                { ru: "Глаза", uz: "Ko‘zlar", tr: "glazá" }, { ru: "Уши", uz: "Quloqlar", tr: "úshi" },
+                { ru: "Нос", uz: "Burun", tr: "nos" }, { ru: "Рот", uz: "Og‘iz", tr: "rot" },
+                { ru: "Зубы", uz: "Tishlar", tr: "zúby" }, { ru: "Рука", uz: "Qo‘l", tr: "ruká" },
+                { ru: "Нога", uz: "Oyoq", tr: "nogá" }, { ru: "Сердце", uz: "Yurak", tr: "sérdtse" },
+                { ru: "Здоровье", uz: "Sog‘liq", tr: "zdoróvye" }, { ru: "Врач", uz: "Shifokor", tr: "vrach" },
+                { ru: "Строитель", uz: "Quruvchi", tr: "stroítel" }, { ru: "Водитель", uz: "Haydovchi", tr: "vodítel" },
+                { ru: "Повар", uz: "Oshpaz", tr: "póvar" }, { ru: "Художник", uz: "Rassom", tr: "khudózhnik" },
+                { ru: "Писатель", uz: "Yozuvchi", tr: "pisátel" }, { ru: "Инженер", uz: "Muhandis", tr: "inzhenér" },
+                { ru: "Счастье", uz: "Baxt", tr: "schástye" }, { ru: "Радость", uz: "Quvonch", tr: "rádost" },
+                { ru: "Любовь", uz: "Sevgi / Muhabbat", tr: "lyubóv" }, { ru: "Мир", uz: "Tinchlik / Dunyo", tr: "mir" },
+                { ru: "Правда", uz: "Haqiqat", tr: "právda" }, { ru: "Мечта", uz: "Orzu", tr: "mechtá" },
+                { ru: "Победа", uz: "G‘alaba", tr: "pobéda" }, { ru: "Сила", uz: "Kuch", tr: "síla" },
+                { ru: "Успех", uz: "Muvaffaqiyat", tr: "uspékh" }, { ru: "Знание", uz: "Bilim", tr: "znániye" },
+                { ru: "Я", uz: "Men", tr: "ya" }, { ru: "Ты", uz: "Sen", tr: "ty" },
+                { ru: "Он", uz: "U (erkak)", tr: "on" }, { ru: "Она", uz: "U (ayol)", tr: "oná" },
+                { ru: "Мы", uz: "Biz", tr: "my" }, { ru: "Вы", uz: "Siz", tr: "vy" },
+                { ru: "Они", uz: "Ular", tr: "oní" }, { ru: "Мой", uz: "Mening", tr: "moy" },
+                { ru: "Твой", uz: "Sening", tr: "tvoy" }, { ru: "Наш", uz: "Bizning", tr: "nash" },
+                { ru: "Здесь", uz: "Bu yerda", tr: "zdes" }, { ru: "Там", uz: "U yerda", tr: "tam" },
+                { ru: "Всегда", uz: "Doimo", tr: "vsegdá" }, { ru: "Никогда", uz: "Hech qachon", tr: "nikogdá" },
+                { ru: "Сейчас", uz: "Hozir", tr: "seychás" }, { ru: "Потом", uz: "Keyin", tr: "potóm" },
+                { ru: "Вместе", uz: "Birgalikda", tr: "vméste" }, { ru: "Быстро", uz: "Tezda", tr: "býstro" },
+                { ru: "Много", uz: "Ko‘p", tr: "mnógo" }, { ru: "Мало", uz: "Kam / Oz", tr: "málo" },
+                { ru: "Один", uz: "Bir (1)", tr: "odín" }, { ru: "Два", uz: "Ikki (2)", tr: "dva" },
+                { ru: "Три", uz: "Uch (3)", tr: "tri" }, { ru: "Четыре", uz: "To‘rt (4)", tr: "chetýre" },
+                { ru: "Пять", uz: "Besh (5)", tr: "pyat" }, { ru: "Шесть", uz: "Olti (6)", tr: "shest" },
+                { ru: "Семь", uz: "Yetti (7)", tr: "sem" }, { ru: "Восемь", uz: "Sakkiz (8)", tr: "vósem" },
+                { ru: "Девять", uz: "To‘qqiz (9)", tr: "dévyat" }, { ru: "Десять", uz: "O‘n (10)", tr: "désyat" },
+                { ru: "Двадцать", uz: "Yigirma (20)", tr: "dvádtsat" }, { ru: "Тридцать", uz: "O‘ttiz (30)", tr: "trídtsat" },
+                { ru: "Сорок", uz: "Qirq (40)", tr: "sórok" }, { ru: "Пятьдесят", uz: "Ellik (50)", tr: "pyatdesyát" },
+                { ru: "Сто", uz: "Yuz (100)", tr: "sto" }, { ru: "Тысяча", uz: "Ming (1000)", tr: "týsyacha" },
+                { ru: "Любить", uz: "Yaxshi ko‘rmoq", tr: "lyubít" }, { ru: "Хотеть", uz: "Xohlamoq", tr: "khotét" },
+                { ru: "Мочь", uz: "Qila olmoq", tr: "moch" }, { ru: "Делать", uz: "Qilmoq / Bajarmoq", tr: "délat" },
+                { ru: "Давать", uz: "Bermoq", tr: "davát" }, { ru: "Брать", uz: "Olmoq", tr: "brat" },
+                { ru: "Открывать", uz: "Ochmoq", tr: "otkryvát" }, { ru: "Закрывать", uz: "Yopmoq", tr: "zakryvát" },
+                { ru: "Искать", uz: "Qidirmoq", tr: "iskát" }, { ru: "Находить", uz: "Topmoq", tr: "nakhodít" },
+                { ru: "Покупать", uz: "Sotib olmoq", tr: "pokupát" }, { ru: "Продавать", uz: "Sotmoq", tr: "prodavát" },
+                { ru: "Улыбаться", uz: "Tabassum qilmoq", tr: "ulybátsya" }, { ru: "Смеяться", uz: "Kulmoq", tr: "smeyátsya" },
+                { ru: "Праздник", uz: "Bayram", tr: "prázdnik" }, { ru: "Подарок", uz: "Sovg‘a", tr: "podárok" },
+                { ru: "Письмо", uz: "Xat / Maktub", tr: "pismó" }, { ru: "Телефон", uz: "Telefon", tr: "telefón" },
+                { ru: "Компьютер", uz: "Kompyuter", tr: "kompyúter" }, { ru: "Музыка", uz: "Musiqa", tr: "múzyka" },
+                { ru: "Картина", uz: "Surat / Kartina", tr: "kartína" }, { ru: "Сказка", uz: "Ertak", tr: "skázka" },
+                { ru: "Загадка", uz: "Topishmoq", tr: "zagádka" }, { ru: "Путешествие", uz: "Sayohat", tr: "puteshestviye" },
+                { ru: "Страна", uz: "Mamlakat", tr: "straná" }, { ru: "Родина", uz: "Vatan", tr: "ródina" },
+                { ru: "Язык", uz: "Til", tr: "yazýk" }, { ru: "Культура", uz: "Madaniyat", tr: "kultúra" },
+                { ru: "История", uz: "Tarix", tr: "istóriya" }, { ru: "Природа", uz: "Tabiat", tr: "priróda" },
+                { ru: "Воздух", uz: "Havo", tr: "vózdukh" }, { ru: "Огонь", uz: "Olov", tr: "ogón" },
+                { ru: "Земля", uz: "Yer", tr: "zemlyá" }, { ru: "Камень", uz: "Tosh", tr: "kámen" },
+                { ru: "Песок", uz: "Qum", tr: "pesók" }, { ru: "Побеждать", uz: "G‘alaba qozonmoq", tr: "pobezhdát" }
+            ],
+            // 4-KUN: 100 TA SAL QIYINROQ SO'Z (301–400: O'rta va yuqori daraja - sifatlar, fe'llar, jamiyat, fan)
+            [
+                { ru: "Внимание", uz: "Diqqat / E’tibor", tr: "vnimániye" }, { ru: "Воображение", uz: "Tasavvur / Xayol", tr: "voobrazhéniye" },
+                { ru: "Впечатление", uz: "Taassurot", tr: "vpechatléniye" }, { ru: "Достижение", uz: "Yutuq / Muvaffaqiyat", tr: "dostizhéniye" },
+                { ru: "Решение", uz: "Qaror / Yechim", tr: "reshéniye" }, { ru: "Объяснение", uz: "Tushuntirish / Izoh", tr: "obyasnéniye" },
+                { ru: "Соревнование", uz: "Musobaqa", tr: "sorevnovániye" }, { ru: "Уважение", uz: "Hurmat", tr: "uvazhéniye" },
+                { ru: "Терпение", uz: "Sabr-toqat", tr: "terpéniye" }, { ru: "Справедливость", uz: "Adolat", tr: "spravedlívost" },
+                { ru: "Ответственность", uz: "Mas’uliyat", tr: "otvétstvennost" }, { ru: "Уверенность", uz: "Ishonch", tr: "uvérennost" },
+                { ru: "Любопытство", uz: "Qiziquvchanlik", tr: "lyubopýtstvo" }, { ru: "Вдохновение", uz: "Ilhom", tr: "vdokhnovéniye" },
+                { ru: "Творчество", uz: "Ijodkorlik", tr: "tvórchestvo" }, { ru: "Искусство", uz: "San’at", tr: "iskússtvo" },
+                { ru: "Наука", uz: "Fan / Ilm", tr: "naúka" }, { ru: "Открытие", uz: "Kashfiyot", tr: "otkrýtiye" },
+                { ru: "Исследование", uz: "Tadqiqot / Izlanish", tr: "isslédovaniye" }, { ru: "Доказательство", uz: "Dalil / Isbot", tr: "dokazátelstvo" },
+                { ru: "Сравнение", uz: "Taqqoslash / Qiyoslash", tr: "sravnéniye" }, { ru: "Различие", uz: "Farq / Tafovut", tr: "razlíchiye" },
+                { ru: "Сходство", uz: "O‘xshashlik", tr: "skhódstvo" }, { ru: "Причина", uz: "Sabab", tr: "prichína" },
+                { ru: "Результат", uz: "Natija", tr: "rezultát" }, { ru: "Цель", uz: "Maqsad", tr: "tsel" },
+                { ru: "Возможность", uz: "Imkoniyat", tr: "vozmózhnost" }, { ru: "Препятствие", uz: "To‘siq", tr: "prepyátstviye" },
+                { ru: "Опасность", uz: "Xavf-xatar", tr: "opásnost" }, { ru: "Безопасность", uz: "Xavfsizlik", tr: "bezopásnost" },
+                { ru: "Внимательный", uz: "Diqqatli / E’tiborli", tr: "vnimátelniy" }, { ru: "Ответственный", uz: "Mas’uliyatli", tr: "otvétstvenniy" },
+                { ru: "Самостоятельный", uz: "Mustaqil", tr: "samostoyátelniy" }, { ru: "Настойчивый", uz: "Qat’iyatli / Tirishqoq", tr: "nastóychiviy" },
+                { ru: "Скромный", uz: "Kamtar", tr: "skrómniy" }, { ru: "Щедрый", uz: "Saxiy", tr: "shchédriy" },
+                { ru: "Жадный", uz: "Ochko‘z / Xasis", tr: "zhádniy" }, { ru: "Честный", uz: "Halol / Rostgo‘y", tr: "chéstniy" },
+                { ru: "Хитрый", uz: "Ayyor", tr: "khítriy" }, { ru: "Упрямый", uz: "Qaysar / O‘jar", tr: "upryámiy" },
+                { ru: "Заботливый", uz: "G‘amxo‘r", tr: "zabótliviy" }, { ru: "Вежливый", uz: "Odobli / Muloyim", tr: "vézhliviy" },
+                { ru: "Грубый", uz: "Qo‘pol", tr: "grúbiy" }, { ru: "Надёжный", uz: "Ishonchli", tr: "nadyózhniy" },
+                { ru: "Опытный", uz: "Tajribali", tr: "ópytniy" }, { ru: "Способный", uz: "Qobiliyatli", tr: "sposóbniy" },
+                { ru: "Талантливый", uz: "Iste’dodli", tr: "talántliviy" }, { ru: "Удивительный", uz: "Ajoyib / Hayratlanarli", tr: "udivítelniy" },
+                { ru: "Необычный", uz: "G‘ayrioddiy", tr: "neobýchniy" }, { ru: "Современный", uz: "Zamonaviy", tr: "sovreménniy" },
+                { ru: "Древний", uz: "Qadimiy", tr: "drévniy" }, { ru: "Огромный", uz: "Ulkan / Bahaybat", tr: "ogrómniy" },
+                { ru: "Крошечный", uz: "Juda kichik / Mitti", tr: "króshechniy" }, { ru: "Прозрачный", uz: "Shaffof", tr: "prozráchniy" },
+                { ru: "Хрупкий", uz: "Mo‘rt / Nozik", tr: "khrúpkiy" }, { ru: "Прочный", uz: "Mustahkam / Puxta", tr: "próchniy" },
+                { ru: "Острый", uz: "O‘tkir", tr: "óstryy" }, { ru: "Тупой", uz: "O‘tmas", tr: "tupóy" },
+                { ru: "Влажный", uz: "Nam / Ho‘l", tr: "vlázhniy" }, { ru: "Сухой", uz: "Quruq", tr: "sukhóy" },
+                { ru: "Объяснять", uz: "Tushuntirmoq", tr: "obyasnyát" }, { ru: "Доказывать", uz: "Isbotlamoq", tr: "dokázyvat" },
+                { ru: "Сравнивать", uz: "Taqqoslamoq", tr: "srávnivat" }, { ru: "Различать", uz: "Farqlamoq / Ajratmoq", tr: "razlichát" },
+                { ru: "Сомневаться", uz: "Shubhalanmoq", tr: "somnevátsya" }, { ru: "Доверять", uz: "Ishonmoq", tr: "doveryát" },
+                { ru: "Уважать", uz: "Hurmat qilmoq", tr: "uvazhát" }, { ru: "Защищать", uz: "Himoya qilmoq", tr: "zashchishchát" },
+                { ru: "Предупреждать", uz: "Ogohlantirmoq", tr: "preduprezhdát" }, { ru: "Обещать", uz: "Va’da bermoq", tr: "obeshchát" },
+                { ru: "Выполнять", uz: "Bajarmoq / Ado etmoq", tr: "vypolnyát" }, { ru: "Достигать", uz: "Erishmoq", tr: "dostigát" },
+                { ru: "Преодолевать", uz: "Yengib o‘tmoq", tr: "preodolevát" }, { ru: "Развивать", uz: "Rivojlantirmoq", tr: "razvivát" },
+                { ru: "Улучшать", uz: "Yaxshilamoq", tr: "uluchshát" }, { ru: "Исправлять", uz: "Tuzatmoq / To‘g‘rilamoq", tr: "ispravlyát" },
+                { ru: "Повторять", uz: "Takrorlamoq", tr: "povtoryát" }, { ru: "Запоминать", uz: "Eslab qolmoq", tr: "zapominát" },
+                { ru: "Забывать", uz: "Unutmoq", tr: "zabyvát" }, { ru: "Удивляться", uz: "Hayron qolmoq", tr: "udivlyátsya" },
+                { ru: "Восхищаться", uz: "Qoyil qolmoq / Zavqlanmoq", tr: "voskhishchátsya" }, { ru: "Заботиться", uz: "G‘amxo‘rlik qilmoq", tr: "zabótitsya" },
+                { ru: "Участвовать", uz: "Qatnashmoq / Ishtirok etmoq", tr: "uchástvovat" }, { ru: "Предлагать", uz: "Taklif qilmoq", tr: "predlagát" },
+                { ru: "Соглашаться", uz: "Rozi bo‘lmoq", tr: "soglashátsya" }, { ru: "Отказываться", uz: "Rad etmoq", tr: "otkázyvatsya" },
+                { ru: "Внимательно", uz: "Diqqat bilan", tr: "vnimátelno" }, { ru: "Осторожно", uz: "Ehtiyotkorlik bilan", tr: "ostorózhno" },
+                { ru: "Внезапно", uz: "To‘satdan / Kutilmaganda", tr: "vnezápno" }, { ru: "Постепенно", uz: "Asta-sekin", tr: "postepénno" },
+                { ru: "Наконец", uz: "Nihoyat", tr: "nakonéts" }, { ru: "Обязательно", uz: "Albatta / Shart", tr: "obyazátelno" },
+                { ru: "Вероятно", uz: "Ehtimol / Balki", tr: "veroyátno" }, { ru: "Особенно", uz: "Ayniqsa", tr: "osóbenno" },
+                { ru: "Например", uz: "Masalan", tr: "naprimér" }, { ru: "Поэтому", uz: "Shuning uchun", tr: "poétomu" },
+                { ru: "Однако", uz: "Biroq / Lekin", tr: "odnáko" }, { ru: "Несмотря на", uz: "...ga qaramay", tr: "nesmotryá na" },
+                { ru: "Вместо", uz: "O‘rniga", tr: "vmésto" }, { ru: "Напротив", uz: "Aksincha / Ro‘parasida", tr: "naprótiv" }
+            ],
+            // 5-KUN: 100 TA YANADA QIYINROQ SO'Z VA IBORALAR (401–500: Yuqori lug'at boyligi)
+            [
+                { ru: "Мировоззрение", uz: "Dunyoqarash", tr: "mirovozzréniye" }, { ru: "Взаимопонимание", uz: "O‘zaro tushunish", tr: "vzaimoponimániye" },
+                { ru: "Сотрудничество", uz: "Hamkorlik", tr: "sotrúdnichestvo" }, { ru: "Благодарность", uz: "Minnatdorchilik", tr: "blagodárnost" },
+                { ru: "Сочувствие", uz: "Hamdardlik", tr: "sochúvstviye" }, { ru: "Великодушие", uz: "Olijanoblik / Bag‘rikenglik", tr: "velikodúshiye" },
+                { ru: "Решительность", uz: "Qat’iyatlilik", tr: "reshítelnost" }, { ru: "Трудолюбие", uz: "Mehnatsevarlik", tr: "trudolyúbiye" },
+                { ru: "Аккуратность", uz: "Ozodalik / Tartiblilik", tr: "akkurátnost" }, { ru: "Пунктуальность", uz: "Aniqlik / O‘z vaqtida kelish", tr: "punktuálnost" },
+                { ru: "Окружающая среда", uz: "Atrof-muhit", tr: "okruzháyushchaya sredá" }, { ru: "Загрязнение", uz: "Ifloslanish", tr: "zagryaznéniye" },
+                { ru: "Заповедник", uz: "Qo‘riqxona", tr: "zapovédnik" }, { ru: "Наводнение", uz: "Suv toshqini", tr: "navodnéniye" },
+                { ru: "Засуха", uz: "Qurg‘oqchilik", tr: "zásukha" }, { ru: "Землетрясение", uz: "Zilzila", tr: "zemletryaséniye" },
+                { ru: "Горизонт", uz: "Ufq", tr: "gorizónt" }, { ru: "Вселенная", uz: "Koinot / Olam", tr: "vselénnaya" },
+                { ru: "Созвездие", uz: "Yulduzlar turkumi", tr: "sozvézdiye" }, { ru: "Гравитация", uz: "Tortishish kuchi", tr: "gravitátsiya" },
+                { ru: "Государство", uz: "Davlat", tr: "gosudárstvo" }, { ru: "Правительство", uz: "Hukumat", tr: "pravítelstvo" },
+                { ru: "Общество", uz: "Jamiyat", tr: "óbshchestvo" }, { ru: "Гражданин", uz: "Fuqaro", tr: "grazhdanín" },
+                { ru: "Закон", uz: "Qonun", tr: "zakón" }, { ru: "Право", uz: "Huquq", tr: "právo" },
+                { ru: "Обязанность", uz: "Burch / Majburiyat", tr: "obyázannost" }, { ru: "Свобода", uz: "Erkinlik / Ozodlik", tr: "svobóda" },
+                { ru: "Независимость", uz: "Mustaqillik", tr: "nezavísimost" }, { ru: "Наследие", uz: "Meros", tr: "naslédiye" },
+                { ru: "Обычай", uz: "Urf-odat", tr: "obýchay" }, { ru: "Традиция", uz: "An’ana", tr: "tradítsiya" },
+                { ru: "Поколение", uz: "Avlod", tr: "pokoléniye" }, { ru: "Предок", uz: "Ajdod", tr: "prédok" },
+                { ru: "Потомок", uz: "Avlod / Zurriyot", tr: "potómok" }, { ru: "Современник", uz: "Zamondosh", tr: "sovreménnik" },
+                { ru: "Изобретение", uz: "Ixtiro", tr: "izobreténiye" }, { ru: "Оборудование", uz: "Jihozlar / Uskunalar", tr: "oborúdovaniye" },
+                { ru: "Производство", uz: "Ishlab chiqarish", tr: "proizvódstvo" }, { ru: "Промышленность", uz: "Sanoat", tr: "promýshlennost" },
+                { ru: "Сельское хозяйство", uz: "Qishloq xo‘jaligi", tr: "sélskoye khozyáystvo" }, { ru: "Экономика", uz: "Iqtisodiyot", tr: "ekonómika" },
+                { ru: "Торговля", uz: "Savdo-sotiq", tr: "torgóvlya" }, { ru: "Прибыль", uz: "Foyda / Daromad", tr: "príbyl" },
+                { ru: "Расход", uz: "Xarajat", tr: "raskhód" }, { ru: "Качество", uz: "Sifat", tr: "káchestvo" },
+                { ru: "Количество", uz: "Miqdor / Son", tr: "kolíchestvo" }, { ru: "Преимущество", uz: "Afzallik / Ustunlik", tr: "preimúshchestvo" },
+                { ru: "Недостаток", uz: "Kamchilik", tr: "nedostátok" }, { ru: "Исключение", uz: "Istisno", tr: "isklyuchéniye" },
+                { ru: "Выдающийся", uz: "Mashhur / Atoqli", tr: "vydayúshchiysya" }, { ru: "Замечательный", uz: "Ajoyib / Zo‘r", tr: "zamechátelniy" },
+                { ru: "Великолепный", uz: "Hashamatli / Muhtasham", tr: "velikolépniy" }, { ru: "Искренний", uz: "Samimiy", tr: "ískrenniy" },
+                { ru: "Добросовестный", uz: "Vijdonli / Halol", tr: "dobrosóvestniy" }, { ru: "Равнодушный", uz: "Befarq / Loqayd", tr: "ravnodúshniy" },
+                { ru: "Отзывчивый", uz: "Rahmdil / Yordamga tayyor", tr: "otzývchiviy" }, { ru: "Независимый", uz: "Mustaqil / Erkin", tr: "nezavísimiy" },
+                { ru: "Постоянный", uz: "Doimiy", tr: "postoyánniy" }, { ru: "Временный", uz: "Vaqtinchalik", tr: "vrémenniy" },
+                { ru: "Случайный", uz: "Tasodifiy", tr: "slucháyniy" }, { ru: "Необходимый", uz: "Zarur / Kerakli", tr: "neobkhodímiy" },
+                { ru: "Полезный", uz: "Foydali", tr: "polézniy" }, { ru: "Вредный", uz: "Zararli", tr: "vrédniy" },
+                { ru: "Сложный", uz: "Murakkab / Qiyin", tr: "slózhniy" }, { ru: "Простой", uz: "Oddiy / Oson", tr: "prostóy" },
+                { ru: "Разнообразный", uz: "Turli-tuman", tr: "raznoobrázniy" }, { ru: "Единственный", uz: "Yagona", tr: "yedínstvenniy" },
+                { ru: "Взаимный", uz: "O‘zaro", tr: "vzaímniy" }, { ru: "Очевидный", uz: "Ravshan / Aniq", tr: "ochevídniy" },
+                { ru: "Анализировать", uz: "Tahlil qilmoq", tr: "analizírovat" }, { ru: "Предполагать", uz: "Taxmin qilmoq", tr: "predpolagát" },
+                { ru: "Утверждать", uz: "Ta’kidlamoq / Tasdiqlamoq", tr: "utverzhdát" }, { ru: "Опровергать", uz: "Rad etmoq / Inkor qilmoq", tr: "oprovergát" },
+                { ru: "Совершенствовать", uz: "Takomillashtirmoq", tr: "sovershénstvovat" }, { ru: "Сотрудничать", uz: "Hamkorlik qilmoq", tr: "sotrúdnichat" },
+                { ru: "Вдохновлять", uz: "Ilhomlantirmoq", tr: "vdokhnovlyát" }, { ru: "Воспитывать", uz: "Tarbiyalamoq", tr: "vospítyvat" },
+                { ru: "Наблюдать", uz: "Kuzatmoq", tr: "nablyudát" }, { ru: "Исследовать", uz: "Tadqiq qilmoq", tr: "isslédovat" },
+                { ru: "Изобретать", uz: "Ixtiro qilmoq", tr: "izobretát" }, { ru: "Сохранять", uz: "Saqlab qolmoq", tr: "sokhranyát" },
+                { ru: "Восстанавливать", uz: "Tiklamoq", tr: "vosstanávlivat" }, { ru: "Предотвращать", uz: "Oldini olmoq", tr: "predotvrashchát" },
+                { ru: "Осуществлять", uz: "Amalga oshirmoq", tr: "osushchestvlyát" }, { ru: "Приобретать", uz: "Ega bo‘lmoq / Olmoq", tr: "priobretát" },
+                { ru: "Убеждать", uz: "Ishontirmoq", tr: "ubezhdát" }, { ru: "Сосредоточиться", uz: "Diqqatni jamlamoq", tr: "sosredotóchitsya" },
+                { ru: "Стремиться", uz: "Intilmoq", tr: "stremítsya" }, { ru: "Гордиться", uz: "Faxrlanmoq", tr: "gordítsya" },
+                { ru: "Безусловно", uz: "Shubhasiz / So‘zsiz", tr: "bezuslóvno" }, { ru: "Чрезвычайно", uz: "Favqulodda / Nihoyatda", tr: "chrezvycháyno" },
+                { ru: "Тщательно", uz: "Sinchkovlik bilan / Puxta", tr: "tshchátelno" }, { ru: "Искренне", uz: "Chin dildan / Samimiy", tr: "ískrenne" },
+                { ru: "Напрасно", uz: "Behuda / Bekorga", tr: "naprásno" }, { ru: "Вовремя", uz: "O‘z vaqtida", tr: "vóvremya" },
+                { ru: "Накануне", uz: "Arafasida / Bir kun oldin", tr: "nakanúne" }, { ru: "Впоследствии", uz: "Keyinchalik", tr: "vposlédstvii" },
+                { ru: "Таким образом", uz: "Shunday qilib", tr: "takím óbrazom" }, { ru: "В конце концов", uz: "Oxir-oqibat", tr: "v kontsé kontsóv" }
+            ]
+        ];
+
+        const vocabState = {
+            setIndex: 0,
+            cardIndex: 0,
+            isFlipped: false,
+            learnedMap: JSON.parse(localStorage.getItem('ru_uz_vocab_learned') || '{}'),
+            quizScore: 0,
+            quizCurrentWord: null,
+            quizLocked: false
+        };
+
+        function saveVocabProgress() {
+            try {
+                localStorage.setItem('ru_uz_vocab_learned', JSON.stringify(vocabState.learnedMap));
+            } catch (e) {}
+        }
+
+        function getVocabKey(setIdx, wordIdx) {
+            return `${setIdx}_${wordIdx}`;
+        }
+
+        function openVocabTrainer() {
+            initAudio();
+            state.currentMode = null;
+            showScreen('screen-vocab');
+            updateVocabProgressUI();
+            renderVocabCard();
+            renderVocabList();
+        }
+
+        function selectVocabSet(setIdx) {
+            vocabState.setIndex = setIdx;
+            vocabState.cardIndex = 0;
+            vocabState.isFlipped = false;
+
+            document.getElementById('vocab-day-badge').textContent = `${setIdx + 1}-kun`;
+            document.querySelectorAll('.vset-btn').forEach(btn => {
+                const idx = parseInt(btn.getAttribute('data-vset'), 10);
+                if (idx === setIdx) {
+                    btn.className = "vset-btn px-3 py-1.5 rounded-xl font-black text-xs bg-teal-600 text-white shadow-sm";
+                } else {
+                    btn.className = "vset-btn px-3 py-1.5 rounded-xl font-black text-xs bg-white text-teal-800 border border-teal-300 hover:bg-teal-100";
+                }
+            });
+
+            updateVocabProgressUI();
+            renderVocabCard();
+            renderVocabList();
+            if (!document.getElementById('vocab-view-quiz').classList.contains('hidden')) {
+                loadVocabQuizQuestion();
+            }
+        }
+
+        function setVocabTab(tabName) {
+            ['cards', 'list', 'quiz'].forEach(t => {
+                document.getElementById(`vocab-view-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-vocab-${t}`);
+                btn.className = t === tabName
+                    ? "px-3.5 py-2 rounded-xl font-black text-xs sm:text-sm bg-teal-600 text-white shadow transition"
+                    : "px-3.5 py-2 rounded-xl font-black text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+            });
+            document.getElementById(`vocab-view-${tabName}`).classList.remove('hidden');
+
+            if (tabName === 'list') renderVocabList();
+            if (tabName === 'quiz') {
+                vocabState.quizScore = 0;
+                document.getElementById('vquiz-score').textContent = "0";
+                loadVocabQuizQuestion();
+            }
+        }
+
+        function updateVocabProgressUI() {
+            const currentSet = DAILY_VOCAB_SETS[vocabState.setIndex];
+            let learnedCount = 0;
+            currentSet.forEach((_, idx) => {
+                if (vocabState.learnedMap[getVocabKey(vocabState.setIndex, idx)]) learnedCount++;
+            });
+            const pct = Math.round((learnedCount / currentSet.length) * 100);
+            document.getElementById('vocab-progress-text').textContent = `${learnedCount} / ${currentSet.length} (${pct}%)`;
+            document.getElementById('vocab-progress-bar').style.width = `${pct}%`;
+        }
+
+        function renderVocabCard() {
+            const currentSet = DAILY_VOCAB_SETS[vocabState.setIndex];
+            const item = currentSet[vocabState.cardIndex];
+            const key = getVocabKey(vocabState.setIndex, vocabState.cardIndex);
+            const isLearned = !!vocabState.learnedMap[key];
+
+            document.getElementById('vocab-card-counter').textContent = `So‘z: ${vocabState.cardIndex + 1} / ${currentSet.length}`;
+            const statusEl = document.getElementById('vocab-card-status');
+            const markBtn = document.getElementById('btn-mark-learned');
+
+            if (isLearned) {
+                statusEl.textContent = "✅ Yodlangan";
+                statusEl.className = "text-emerald-600 font-black";
+                markBtn.textContent = "↩ Yodlangan (bekor qilish)";
+                markBtn.className = "btn-3d py-3 rounded-2xl bg-emerald-100 hover:bg-emerald-200 border-emerald-400 text-emerald-900 font-black text-xs sm:text-sm";
+            } else {
+                statusEl.textContent = "⏳ Hali yodlanmagan";
+                statusEl.className = "text-amber-600 font-bold";
+                markBtn.textContent = "✅ Yodladim!";
+                markBtn.className = "btn-3d py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 border-emerald-700 text-white font-black text-sm";
+            }
+
+            if (!vocabState.isFlipped) {
+                document.getElementById('vocab-card-side-label').textContent = "RUSCHA SO‘Z (Tarjima uchun bosing)";
+                document.getElementById('vocab-card-main').textContent = item.ru;
+                document.getElementById('vocab-card-sub').textContent = `[${item.tr}] • O‘zbekchasini ko‘rish uchun bosing`;
+            } else {
+                document.getElementById('vocab-card-side-label').textContent = "O‘ZBEKCHA TARJIMASI";
+                document.getElementById('vocab-card-main').textContent = item.uz;
+                document.getElementById('vocab-card-sub').textContent = `Ruscha: ${item.ru} [${item.tr}]`;
+            }
+        }
+
+        function flipVocabCard() {
+            vocabState.isFlipped = !vocabState.isFlipped;
+            renderVocabCard();
+        }
+
+        function nextVocabCard() {
+            const total = DAILY_VOCAB_SETS[vocabState.setIndex].length;
+            vocabState.cardIndex = (vocabState.cardIndex + 1) % total;
+            vocabState.isFlipped = false;
+            renderVocabCard();
+        }
+
+        function prevVocabCard() {
+            const total = DAILY_VOCAB_SETS[vocabState.setIndex].length;
+            vocabState.cardIndex = (vocabState.cardIndex - 1 + total) % total;
+            vocabState.isFlipped = false;
+            renderVocabCard();
+        }
+
+        function toggleLearnedCurrent() {
+            const key = getVocabKey(vocabState.setIndex, vocabState.cardIndex);
+            if (vocabState.learnedMap[key]) {
+                delete vocabState.learnedMap[key];
+            } else {
+                vocabState.learnedMap[key] = true;
+                sfxCorrect();
+                nextVocabCard();
+            }
+            saveVocabProgress();
+            updateVocabProgressUI();
+            renderVocabCard();
+        }
+
+        function speakTextRu(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'ru-RU';
+                utter.rate = 0.9;
+                window.speechSynthesis.speak(utter);
+            }
+        }
+
+        function speakRussianWord() {
+            const item = DAILY_VOCAB_SETS[vocabState.setIndex][vocabState.cardIndex];
+            speakTextRu(item.ru);
+        }
+
+        function renderVocabList() {
+            const container = document.getElementById('vocab-list-container');
+            if (!container) return;
+            const query = (document.getElementById('vocab-search-input')?.value || "").toLowerCase().trim();
+            const filter = document.getElementById('vocab-filter-select')?.value || "all";
+            const currentSet = DAILY_VOCAB_SETS[vocabState.setIndex];
+
+            container.innerHTML = "";
+            currentSet.forEach((item, idx) => {
+                const key = getVocabKey(vocabState.setIndex, idx);
+                const isLearned = !!vocabState.learnedMap[key];
+
+                if (filter === 'learned' && !isLearned) return;
+                if (filter === 'unlearned' && isLearned) return;
+                if (query && !item.ru.toLowerCase().includes(query) && !item.uz.toLowerCase().includes(query)) return;
+
+                const row = document.createElement('div');
+                row.className = `p-3 rounded-2xl border-2 flex items-center justify-between gap-2 transition ${isLearned ? 'bg-emerald-50 border-emerald-300' : 'bg-white border-slate-200'}`;
+                row.innerHTML = `
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[11px] font-black text-slate-400">#${idx + 1}</span>
+                            <span class="font-black text-slate-800 text-sm truncate">${item.ru}</span>
+                            <button onclick="speakTextRu('${item.ru.replace(/'/g, "\\'")}')" class="text-xs text-indigo-600 hover:scale-110">🔊</button>
+                        </div>
+                        <div class="text-xs font-bold text-teal-700 truncate">${item.uz} <span class="text-slate-400 font-normal">[${item.tr}]</span></div>
+                    </div>
+                    <button onclick="toggleLearnedFromList(${idx})" class="w-8 h-8 rounded-xl font-black text-sm shrink-0 flex items-center justify-center transition ${isLearned ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-400 hover:bg-slate-200'}">
+                        ✓
+                    </button>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function toggleLearnedFromList(idx) {
+            const key = getVocabKey(vocabState.setIndex, idx);
+            if (vocabState.learnedMap[key]) {
+                delete vocabState.learnedMap[key];
+            } else {
+                vocabState.learnedMap[key] = true;
+                sfxCorrect();
+            }
+            saveVocabProgress();
+            updateVocabProgressUI();
+            renderVocabList();
+        }
+
+        function loadVocabQuizQuestion() {
+            vocabState.quizLocked = false;
+            const currentSet = DAILY_VOCAB_SETS[vocabState.setIndex];
+            const targetIdx = Math.floor(Math.random() * currentSet.length);
+            const targetWord = currentSet[targetIdx];
+            vocabState.quizCurrentWord = targetWord;
+
+            document.getElementById('vquiz-word').textContent = targetWord.ru;
+            document.getElementById('vquiz-feedback').textContent = "";
+
+            const options = [{ text: targetWord.uz, isCorrect: true }];
+            const usedIndices = new Set([targetIdx]);
+            while (options.length < 4) {
+                const randIdx = Math.floor(Math.random() * currentSet.length);
+                if (!usedIndices.has(randIdx)) {
+                    usedIndices.add(randIdx);
+                    options.push({ text: currentSet[randIdx].uz, isCorrect: false });
+                }
+            }
+
+            for (let i = options.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [options[i], options[j]] = [options[j], options[i]];
+            }
+
+            const optContainer = document.getElementById('vquiz-options');
+            optContainer.innerHTML = "";
+            options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `vquiz-btn-${idx}`;
+                btn.className = "btn-3d bg-white hover:bg-teal-50 border-slate-300 text-slate-800 rounded-2xl p-3 font-extrabold text-sm shadow-sm transition";
+                btn.textContent = opt.text;
+                btn.onclick = () => handleVocabQuizAnswer(idx, opt.isCorrect, options);
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function speakVocabQuizWord() {
+            if (vocabState.quizCurrentWord) {
+                speakTextRu(vocabState.quizCurrentWord.ru);
+            }
+        }
+
+        function handleVocabQuizAnswer(chosenIdx, isCorrect, options) {
+            if (vocabState.quizLocked) return;
+            vocabState.quizLocked = true;
+            const fb = document.getElementById('vquiz-feedback');
+
+            if (isCorrect) {
+                sfxCorrect();
+                vocabState.quizScore++;
+                document.getElementById('vquiz-score').textContent = vocabState.quizScore;
+                document.getElementById(`vquiz-btn-${chosenIdx}`).className = "btn-3d bg-emerald-500 border-emerald-700 text-white rounded-2xl p-3 font-black text-sm shadow-sm";
+                fb.textContent = "✅ Barakalla! To‘g‘ri topdingiz!";
+                fb.className = "min-h-[20px] text-xs font-black text-emerald-600 mb-3";
+                setTimeout(loadVocabQuizQuestion, 900);
+            } else {
+                sfxWrong();
+                document.getElementById(`vquiz-btn-${chosenIdx}`).className = "btn-3d bg-red-600 border-red-800 text-white rounded-2xl p-3 font-extrabold text-sm shadow-sm";
+                let rightText = "";
+                options.forEach((o, i) => {
+                    if (o.isCorrect) {
+                        rightText = o.text;
+                        document.getElementById(`vquiz-btn-${i}`).className = "btn-3d bg-emerald-500 border-emerald-700 text-white rounded-2xl p-3 font-black text-sm shadow-sm";
+                    }
+                });
+                fb.textContent = `❌ Noto‘g‘ri! To‘g‘ri javob: «${rightText}»`;
+                fb.className = "min-h-[20px] text-xs font-black text-rose-600 mb-3";
+                setTimeout(loadVocabQuizQuestion, 1500);
+            }
+        }
+    </script>
+</body>
+</html>
